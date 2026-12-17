@@ -20,18 +20,18 @@ from apple_maps_api.models import (
 
 
 class TestLocation:
-    def test_valid_location(self):
+    def test_valid_location(self) -> None:
         loc = Location(latitude=37.334, longitude=-122.009)
-        assert loc.latitude == 37.334
-        assert loc.longitude == -122.009
+        assert loc.latitude == pytest.approx(37.334)
+        assert loc.longitude == pytest.approx(-122.009)
 
-    def test_missing_field(self):
+    def test_missing_field(self) -> None:
         with pytest.raises(ValidationError):
-            Location(latitude=37.334)  # type: ignore[call-arg]
+            Location(latitude=37.334)  # ty: ignore[missing-argument]
 
 
 class TestStructuredAddress:
-    def test_full_address(self):
+    def test_full_address(self) -> None:
         addr = StructuredAddress(
             administrativeArea="California",
             administrativeAreaCode="CA",
@@ -50,14 +50,14 @@ class TestStructuredAddress:
         assert addr.postCode == "95014"
         assert addr.fullThoroughfare == "1 Apple Park Way"
 
-    def test_minimal_address(self):
+    def test_minimal_address(self) -> None:
         addr = StructuredAddress()
         assert addr.locality is None
         assert addr.postCode is None
 
 
 class TestMapRegion:
-    def test_valid_region(self):
+    def test_valid_region(self) -> None:
         region = MapRegion(
             northLatitude=37.5,
             southLatitude=37.1,
@@ -65,12 +65,12 @@ class TestMapRegion:
             westLongitude=-122.5,
         )
 
-        assert region.northLatitude == 37.5
-        assert region.southLatitude == 37.1
+        assert region.northLatitude == pytest.approx(37.5)
+        assert region.southLatitude == pytest.approx(37.1)
 
 
 class TestPlace:
-    def test_full_place(self):
+    def test_full_place(self) -> None:
         place = Place(
             id="abc123",
             name="Apple Park",
@@ -83,10 +83,10 @@ class TestPlace:
 
         assert place.name == "Apple Park"
         assert place.coordinate is not None
-        assert place.coordinate.latitude == 37.334
+        assert place.coordinate.latitude == pytest.approx(37.334)
         assert place.countryCode == "US"
 
-    def test_minimal_place(self):
+    def test_minimal_place(self) -> None:
         place = Place()
         assert place.name is None
         assert place.coordinate is None
@@ -94,7 +94,7 @@ class TestPlace:
 
 
 class TestSearchPlace:
-    def test_with_poi_category(self):
+    def test_with_poi_category(self) -> None:
         place = SearchPlace.model_validate(
             {
                 "name": "AMC Theaters",
@@ -106,13 +106,13 @@ class TestSearchPlace:
         assert place.poiCategory == PoiCategory.MovieTheater
         assert place.name == "AMC Theaters"
 
-    def test_unknown_poi_category_fails(self):
+    def test_unknown_poi_category_fails(self) -> None:
         with pytest.raises(ValidationError):
             SearchPlace.model_validate(
                 {"name": "Somewhere", "poiCategory": "NotARealCategory"}
             )
 
-    def test_inherits_place_fields(self):
+    def test_inherits_place_fields(self) -> None:
         place = SearchPlace(
             name="Test",
             countryCode="US",
@@ -123,7 +123,7 @@ class TestSearchPlace:
 
 
 class TestPlaceResults:
-    def test_valid_results(self):
+    def test_valid_results(self) -> None:
         results = PlaceResults(
             results=[
                 Place(name="Apple Park", countryCode="US"),
@@ -133,13 +133,13 @@ class TestPlaceResults:
         assert len(results.results) == 1
         assert results.results[0].name == "Apple Park"
 
-    def test_empty_results(self):
+    def test_empty_results(self) -> None:
         results = PlaceResults(results=[])
         assert len(results.results) == 0
 
 
 class TestSearchResponse:
-    def test_valid_response(self):
+    def test_valid_response(self) -> None:
         resp = SearchResponse(
             results=[
                 SearchPlace(name="Apple Park", poiCategory=PoiCategory.Landmark),
@@ -155,13 +155,13 @@ class TestSearchResponse:
         assert len(resp.results) == 1
         assert resp.displayMapRegion is not None
 
-    def test_without_map_region(self):
+    def test_without_map_region(self) -> None:
         resp = SearchResponse(results=[])
         assert resp.displayMapRegion is None
 
 
 class TestAutocompleteResult:
-    def test_valid_result(self):
+    def test_valid_result(self) -> None:
         result = AutocompleteResult(
             completionUrl="/v1/search?q=1+Apple+Park&metadata=abc",
             displayLines=["1 Apple Park Way", "Cupertino, CA"],
@@ -173,14 +173,14 @@ class TestAutocompleteResult:
         assert result.displayLines is not None
         assert len(result.displayLines) == 2
 
-    def test_minimal_result(self):
+    def test_minimal_result(self) -> None:
         result = AutocompleteResult()
         assert result.completionUrl is None
         assert result.displayLines is None
 
 
 class TestSearchAutocompleteResponse:
-    def test_valid_response(self):
+    def test_valid_response(self) -> None:
         resp = SearchAutocompleteResponse(
             results=[
                 AutocompleteResult(displayLines=["1 Apple Park Way"]),
@@ -191,14 +191,14 @@ class TestSearchAutocompleteResponse:
 
 
 class TestTokenResponse:
-    def test_valid_token(self):
+    def test_valid_token(self) -> None:
         token = TokenResponse(accessToken="abc123", expiresInSeconds=1800)
         assert token.accessToken == "abc123"
         assert token.expiresInSeconds == 1800
 
 
 class TestGeocodeResult:
-    def test_valid_full(self):
+    def test_valid_full(self) -> None:
         result = GeocodeResult(
             lat=37.334,
             lon=-122.009,
@@ -211,12 +211,12 @@ class TestGeocodeResult:
             formatted_address="1 Apple Park Way, Cupertino, CA 95014",
         )
 
-        assert result.lat == 37.334
-        assert result.lon == -122.009
+        assert result.lat == pytest.approx(37.334)
+        assert result.lon == pytest.approx(-122.009)
         assert result.address1 == "1 Apple Park Way"
         assert result.country_code == "US"
 
-    def test_with_nulls(self):
+    def test_with_nulls(self) -> None:
         result = GeocodeResult(
             lat=37.334,
             lon=-122.009,
@@ -228,9 +228,9 @@ class TestGeocodeResult:
 
         assert result.city is None
 
-    def test_missing_required_field(self):
+    def test_missing_required_field(self) -> None:
         with pytest.raises(ValidationError):
-            GeocodeResult(  # type: ignore[call-arg]
+            GeocodeResult(  # ty: ignore[missing-argument]
                 lat=37.334,
                 postal_code="95014",
                 city="Cupertino",

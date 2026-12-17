@@ -33,7 +33,9 @@ def mock_token(httpx2_mock: respx.Router) -> respx.Route:
 
 
 class TestGeocodePostalCode:
-    def test_success(self, apple_client: AppleMapsClient, httpx2_mock: respx.Router):
+    def test_success(
+        self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/geocode").respond(
             json=SAMPLE_POSTAL_GEOCODE_RESPONSE
@@ -43,15 +45,17 @@ class TestGeocodePostalCode:
 
         assert result is not None
         assert isinstance(result, GeocodeResult)
-        assert result.lat == 37.318
-        assert result.lon == -122.045
+        assert result.lat == pytest.approx(37.318)
+        assert result.lon == pytest.approx(-122.045)
         assert result.postal_code == "95014"
         assert result.city == "Cupertino"
         assert result.state_code == "CA"
         assert result.country_code == "US"
         assert result.formatted_address == "Cupertino, CA 95014"
 
-    def test_no_results(self, apple_client: AppleMapsClient, httpx2_mock: respx.Router):
+    def test_no_results(
+        self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/geocode").respond(
             json={"results": []}
@@ -63,7 +67,7 @@ class TestGeocodePostalCode:
 
     def test_multiple_results(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         multiple_response = {
             "results": [
@@ -81,7 +85,7 @@ class TestGeocodePostalCode:
 
     def test_missing_coordinate_returns_none(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         # place with no coordinate field
         response = {
@@ -101,7 +105,9 @@ class TestGeocodePostalCode:
 
 
 class TestGeocodeCoordinates:
-    def test_success(self, apple_client: AppleMapsClient, httpx2_mock: respx.Router):
+    def test_success(
+        self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/reverseGeocode").respond(
             json=SAMPLE_REVERSE_GEOCODE_RESPONSE
@@ -112,14 +118,16 @@ class TestGeocodeCoordinates:
         assert result is not None
         assert isinstance(result, GeocodeResult)
         # preserves caller's coordinates
-        assert result.lat == 37.3349
-        assert result.lon == -122.0090
+        assert result.lat == pytest.approx(37.3349)
+        assert result.lon == pytest.approx(-122.0090)
         assert result.postal_code == "95014"
         assert result.city == "Cupertino"
         assert result.state_code == "CA"
         assert result.country_code == "US"
 
-    def test_no_results(self, apple_client: AppleMapsClient, httpx2_mock: respx.Router):
+    def test_no_results(
+        self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/reverseGeocode").respond(
             json={"results": []}
@@ -131,7 +139,7 @@ class TestGeocodeCoordinates:
 
     def test_with_street_address(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/reverseGeocode").respond(
             json=SAMPLE_REVERSE_GEOCODE_RESPONSE

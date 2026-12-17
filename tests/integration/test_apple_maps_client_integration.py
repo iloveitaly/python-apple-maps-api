@@ -38,13 +38,13 @@ def apple_client() -> AppleMapsClient:
     return AppleMapsClient.from_env()
 
 
-def test_create_token(apple_client: AppleMapsClient):
+def test_create_token(apple_client: AppleMapsClient) -> None:
     token = apple_client.create_token()
     assert isinstance(token, str)
     assert len(token) > 0
 
 
-def test_token_reuse_across_calls(apple_client: AppleMapsClient):
+def test_token_reuse_across_calls(apple_client: AppleMapsClient) -> None:
     """Two API calls on one client succeed (live token cache path)."""
     first = apple_client.geocode(APPLE_PARK_ADDRESS)
     second = apple_client.reverse_geocode(lat=APPLE_PARK_LAT, lng=APPLE_PARK_LNG)
@@ -52,7 +52,7 @@ def test_token_reuse_across_calls(apple_client: AppleMapsClient):
     assert len(second.results) > 0
 
 
-def test_geocode(apple_client: AppleMapsClient):
+def test_geocode(apple_client: AppleMapsClient) -> None:
     result = apple_client.geocode(APPLE_PARK_ADDRESS)
 
     assert len(result.results) > 0
@@ -65,7 +65,7 @@ def test_geocode(apple_client: AppleMapsClient):
     assert "Cupertino" in place.structuredAddress.locality
 
 
-def test_geocode_with_lat_lng_and_country(apple_client: AppleMapsClient):
+def test_geocode_with_lat_lng_and_country(apple_client: AppleMapsClient) -> None:
     result = apple_client.geocode(
         APPLE_PARK_ADDRESS,
         lat=APPLE_PARK_LAT,
@@ -77,7 +77,7 @@ def test_geocode_with_lat_lng_and_country(apple_client: AppleMapsClient):
     assert result.results[0].countryCode == "US"
 
 
-def test_geocode_with_user_location(apple_client: AppleMapsClient):
+def test_geocode_with_user_location(apple_client: AppleMapsClient) -> None:
     result = apple_client.geocode(
         APPLE_PARK_ADDRESS,
         user_lat=APPLE_PARK_LAT,
@@ -88,7 +88,7 @@ def test_geocode_with_user_location(apple_client: AppleMapsClient):
     assert result.results[0].coordinate is not None
 
 
-def test_geocode_with_search_region(apple_client: AppleMapsClient):
+def test_geocode_with_search_region(apple_client: AppleMapsClient) -> None:
     result = apple_client.geocode(
         "Apple Park",
         search_region=CUPERTINO_REGION,
@@ -97,7 +97,7 @@ def test_geocode_with_search_region(apple_client: AppleMapsClient):
     assert len(result.results) > 0
 
 
-def test_reverse_geocode(apple_client: AppleMapsClient):
+def test_reverse_geocode(apple_client: AppleMapsClient) -> None:
     result = apple_client.reverse_geocode(lat=APPLE_PARK_LAT, lng=APPLE_PARK_LNG)
 
     assert len(result.results) > 0
@@ -107,7 +107,7 @@ def test_reverse_geocode(apple_client: AppleMapsClient):
     assert place.structuredAddress is not None
 
 
-def test_reverse_geocode_with_lang(apple_client: AppleMapsClient):
+def test_reverse_geocode_with_lang(apple_client: AppleMapsClient) -> None:
     result = apple_client.reverse_geocode(
         lat=APPLE_PARK_LAT,
         lng=APPLE_PARK_LNG,
@@ -118,7 +118,7 @@ def test_reverse_geocode_with_lang(apple_client: AppleMapsClient):
     assert result.results[0].countryCode == "US"
 
 
-def test_search(apple_client: AppleMapsClient):
+def test_search(apple_client: AppleMapsClient) -> None:
     result = apple_client.search(
         query="Apple Park",
         lat=APPLE_PARK_LAT,
@@ -132,7 +132,7 @@ def test_search(apple_client: AppleMapsClient):
         assert isinstance(result.displayMapRegion.northLatitude, float)
 
 
-def test_search_with_poi_category_parses_enum(apple_client: AppleMapsClient):
+def test_search_with_poi_category_parses_enum(apple_client: AppleMapsClient) -> None:
     result = apple_client.search(
         query="coffee",
         lat=APPLE_PARK_LAT,
@@ -147,7 +147,7 @@ def test_search_with_poi_category_parses_enum(apple_client: AppleMapsClient):
         assert isinstance(place.poiCategory, PoiCategory)
 
 
-def test_search_with_user_location(apple_client: AppleMapsClient):
+def test_search_with_user_location(apple_client: AppleMapsClient) -> None:
     result = apple_client.search(
         query="Apple Park",
         user_lat=APPLE_PARK_LAT,
@@ -158,7 +158,7 @@ def test_search_with_user_location(apple_client: AppleMapsClient):
     assert result.results[0].name is not None
 
 
-def test_search_with_search_region(apple_client: AppleMapsClient):
+def test_search_with_search_region(apple_client: AppleMapsClient) -> None:
     result = apple_client.search(
         query="coffee",
         search_region=CUPERTINO_REGION,
@@ -170,7 +170,7 @@ def test_search_with_search_region(apple_client: AppleMapsClient):
 
 def test_search_with_result_type_and_address_categories(
     apple_client: AppleMapsClient,
-):
+) -> None:
     result = apple_client.search(
         query="Cupertino",
         lat=APPLE_PARK_LAT,
@@ -182,7 +182,7 @@ def test_search_with_result_type_and_address_categories(
     assert len(result.results) > 0
 
 
-def test_search_pagination(apple_client: AppleMapsClient):
+def test_search_pagination(apple_client: AppleMapsClient) -> None:
     first = apple_client.search(
         query="restaurant",
         lat=APPLE_PARK_LAT,
@@ -192,6 +192,7 @@ def test_search_pagination(apple_client: AppleMapsClient):
 
     assert len(first.results) > 0
     assert first.paginationInfo is not None
+    assert first.paginationInfo.nextPageToken is not None
     assert first.paginationInfo.nextPageToken
     assert first.paginationInfo.totalResults is not None
 
@@ -200,7 +201,7 @@ def test_search_pagination(apple_client: AppleMapsClient):
     assert len(second.results) > 0
 
 
-def test_autocomplete(apple_client: AppleMapsClient):
+def test_autocomplete(apple_client: AppleMapsClient) -> None:
     result = apple_client.autocomplete(
         query="1 Apple Par",
         limit_to_countries=["US"],
@@ -210,7 +211,7 @@ def test_autocomplete(apple_client: AppleMapsClient):
     assert result.results[0].completionUrl is not None
 
 
-def test_autocomplete_with_lat_lng(apple_client: AppleMapsClient):
+def test_autocomplete_with_lat_lng(apple_client: AppleMapsClient) -> None:
     result = apple_client.autocomplete(
         query="1 Apple Par",
         lat=APPLE_PARK_LAT,
@@ -225,7 +226,7 @@ def test_autocomplete_with_lat_lng(apple_client: AppleMapsClient):
         assert isinstance(suggestion.location, Location)
 
 
-def test_autocomplete_with_poi_categories(apple_client: AppleMapsClient):
+def test_autocomplete_with_poi_categories(apple_client: AppleMapsClient) -> None:
     result = apple_client.autocomplete(
         query="cafe",
         lat=APPLE_PARK_LAT,
@@ -237,7 +238,7 @@ def test_autocomplete_with_poi_categories(apple_client: AppleMapsClient):
     assert len(result.results) > 0
 
 
-def test_search_completion_from_autocomplete(apple_client: AppleMapsClient):
+def test_search_completion_from_autocomplete(apple_client: AppleMapsClient) -> None:
     suggestions = apple_client.autocomplete(
         query="1 Apple Par",
         limit_to_countries=["US"],
@@ -246,7 +247,11 @@ def test_search_completion_from_autocomplete(apple_client: AppleMapsClient):
     )
     assert len(suggestions.results) > 0
 
-    hit = next(r for r in suggestions.results if r.completionUrl)
+    hit = next(
+        r
+        for r in suggestions.results
+        if r.completionUrl is not None and r.completionUrl
+    )
     resolved = apple_client.search_completion(hit, lang="en-US")
 
     assert len(resolved.results) > 0
@@ -256,20 +261,24 @@ def test_search_completion_from_autocomplete(apple_client: AppleMapsClient):
     )
 
 
-def test_search_completion_from_url_string(apple_client: AppleMapsClient):
+def test_search_completion_from_url_string(apple_client: AppleMapsClient) -> None:
     suggestions = apple_client.autocomplete(
         query="1 Apple Par",
         limit_to_countries=["US"],
         lat=APPLE_PARK_LAT,
         lng=APPLE_PARK_LNG,
     )
-    url = next(r.completionUrl for r in suggestions.results if r.completionUrl)
+    url = next(
+        r.completionUrl
+        for r in suggestions.results
+        if r.completionUrl is not None and r.completionUrl
+    )
     resolved = apple_client.search_completion(url)
 
     assert len(resolved.results) > 0
 
 
-def test_geocode_postal_code(apple_client: AppleMapsClient):
+def test_geocode_postal_code(apple_client: AppleMapsClient) -> None:
     result = geocode_postal_code(apple_client, postal_code="95014", country="US")
 
     assert result is not None
@@ -277,7 +286,7 @@ def test_geocode_postal_code(apple_client: AppleMapsClient):
     assert result.state_code is not None
 
 
-def test_geocode_coordinates(apple_client: AppleMapsClient):
+def test_geocode_coordinates(apple_client: AppleMapsClient) -> None:
     result = geocode_coordinates(apple_client, lat=APPLE_PARK_LAT, lon=APPLE_PARK_LNG)
 
     assert result is not None

@@ -10,9 +10,8 @@ permissions:
   contents: write
 
 env:
-  # avoid build failures due to flaky pypi
-  PIP_DEFAULT_TIMEOUT: 60
-  PIP_RETRIES: 5
+  UV_HTTP_TIMEOUT: 60
+  UV_HTTP_RETRIES: 5
 
   # required otherwise github api calls are rate limited
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -23,7 +22,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # full history so `gitleaks git` in `just lint` can scan every commit
+          fetch-depth: 0
       - uses: jdx/mise-action@v5
+        with:
+          bootstrap: true
+          bootstrap_args: --update --yes
       - uses: iloveitaly/github-action-direnv-load-and-mask@master
       - run: uv sync
       - run: just lint
@@ -35,7 +40,7 @@ jobs:
         os:
           - ubuntu-latest
           # - macos-latest
-        python-version: ["3.14", "3.13", "3.12", "3.11"]
+        python-version: ["3.15", "3.14", "3.13", "3.12", "3.11"]
     runs-on: ${{ matrix.os }}
     env:
       APPLE_MAPS_TEAM_ID: ${{ secrets.APPLE_MAPS_TEAM_ID }}
@@ -44,7 +49,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: jdx/mise-action@v5
-      - run: mise use python@${{ matrix.python-version }}
+        with:
+          bootstrap: true
+          bootstrap_args: --update --yes
+      # No -g: write the matrix pin into this repo's mise.toml, not ~/.config/mise.
+      - run: mise use --path mise.toml python@${{ matrix.python-version }}
+      - run: uv venv --clear
       - uses: iloveitaly/github-action-direnv-load-and-mask@master
       - run: uv sync
 
@@ -53,6 +63,8 @@ jobs:
   release-please:
     needs: matrix-test
     runs-on: ubuntu-latest
+    # Opening a release PR only matters on the default branch. Pull requests skip it.
+    if: github.event_name == 'push'
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
@@ -72,17 +84,28 @@ jobs:
   build-and-publish:
     needs: release-please
     runs-on: ubuntu-latest
-    if: ${{ needs.release-please.outputs.release_created }}
+    # The action's output is the string "true" or "false". A non-empty string is truthy.
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
     permissions:
       id-token: write
-      contents: read
+      contents: write
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Check out branch instead of detached HEAD so bare git push works
+          ref: ${{ github.ref_name }}
       - uses: jdx/mise-action@v5
+        with:
+          bootstrap: true
+          bootstrap_args: --update --yes
       - uses: iloveitaly/github-action-direnv-load-and-mask@master
       - run: uv sync
       - run: uv build
       - run: uv publish
 
-
+      # Keep uv.lock in sync with pyproject.toml after release version bump without requiring extra config files
+      - name: Sync uv.lock
+        run: |
+          uv lock
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" commit -am "chore(deps): update uv.lock [skip ci]" && git push || true

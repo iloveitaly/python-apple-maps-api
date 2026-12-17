@@ -9,7 +9,12 @@ class AppleMapsAuthError(AppleMapsError):
 class AppleMapsRequestError(AppleMapsError):
     """Raised when the API returns a client error (4xx besides 429)."""
 
-    def __init__(self, message, status_code=None, response=None):
+    def __init__(
+        self,
+        message: str,
+        status_code: int | None = None,
+        response: object = None,
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.response = response
@@ -22,7 +27,12 @@ class AppleMapsRateLimitError(AppleMapsRequestError):
 class AppleMapsServerError(AppleMapsError):
     """Raised when the API returns a 5xx server error."""
 
-    def __init__(self, message, status_code=None, response=None):
+    def __init__(
+        self,
+        message: str,
+        status_code: int | None = None,
+        response: object = None,
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.response = response

@@ -41,7 +41,7 @@ def mock_token(httpx2_mock: respx.Router) -> respx.Route:
 
 
 class TestAppleMapsClientInit:
-    def test_init_valid(self):
+    def test_init_valid(self) -> None:
         client = AppleMapsClient(
             team_id="TEAM123456",
             key_id="KEY1234567",
@@ -51,19 +51,19 @@ class TestAppleMapsClientInit:
         assert client.team_id == "TEAM123456"
         assert client.base_url == "https://maps-api.apple.com"
 
-    def test_init_empty_team_id(self):
+    def test_init_empty_team_id(self) -> None:
         with pytest.raises(ValueError, match="team_id must be provided"):
             AppleMapsClient(team_id="", key_id="KEY", private_key=TEST_PRIVATE_KEY)
 
-    def test_init_empty_key_id(self):
+    def test_init_empty_key_id(self) -> None:
         with pytest.raises(ValueError, match="key_id must be provided"):
             AppleMapsClient(team_id="TEAM", key_id="", private_key=TEST_PRIVATE_KEY)
 
-    def test_init_empty_private_key(self):
+    def test_init_empty_private_key(self) -> None:
         with pytest.raises(ValueError, match="private_key must be provided"):
             AppleMapsClient(team_id="TEAM", key_id="KEY", private_key="")
 
-    def test_from_env_success(self, monkeypatch: pytest.MonkeyPatch):
+    def test_from_env_success(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("APPLE_MAPS_TEAM_ID", "TEAM123456")
         monkeypatch.setenv("APPLE_MAPS_KEY_ID", "KEY1234567")
         monkeypatch.setenv("APPLE_MAPS_P8_KEY", TEST_PRIVATE_KEY)
@@ -74,7 +74,7 @@ class TestAppleMapsClientInit:
         assert client.key_id == "KEY1234567"
         assert client.origin is None
 
-    def test_from_env_with_origin(self, monkeypatch: pytest.MonkeyPatch):
+    def test_from_env_with_origin(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("APPLE_MAPS_TEAM_ID", "TEAM123456")
         monkeypatch.setenv("APPLE_MAPS_KEY_ID", "KEY1234567")
         monkeypatch.setenv("APPLE_MAPS_P8_KEY", TEST_PRIVATE_KEY)
@@ -84,7 +84,7 @@ class TestAppleMapsClientInit:
 
         assert client.origin == "https://example.com"
 
-    def test_from_env_one_missing(self, monkeypatch: pytest.MonkeyPatch):
+    def test_from_env_one_missing(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("APPLE_MAPS_TEAM_ID", "TEAM123456")
         monkeypatch.setenv("APPLE_MAPS_KEY_ID", "KEY1234567")
         monkeypatch.delenv("APPLE_MAPS_P8_KEY", raising=False)
@@ -92,20 +92,20 @@ class TestAppleMapsClientInit:
         with pytest.raises(ValueError, match="APPLE_MAPS_P8_KEY"):
             AppleMapsClient.from_env()
 
-    def test_from_env_all_missing(self, monkeypatch: pytest.MonkeyPatch):
+    def test_from_env_all_missing(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv("APPLE_MAPS_TEAM_ID", raising=False)
         monkeypatch.delenv("APPLE_MAPS_KEY_ID", raising=False)
         monkeypatch.delenv("APPLE_MAPS_P8_KEY", raising=False)
 
         with pytest.raises(
             ValueError,
-            match="APPLE_MAPS_TEAM_ID.*APPLE_MAPS_KEY_ID.*APPLE_MAPS_P8_KEY",
+            match=r"APPLE_MAPS_TEAM_ID.*APPLE_MAPS_KEY_ID.*APPLE_MAPS_P8_KEY",
         ):
             AppleMapsClient.from_env()
 
     def test_from_env_empty_string_counts_as_missing(
         self, monkeypatch: pytest.MonkeyPatch
-    ):
+    ) -> None:
         monkeypatch.setenv("APPLE_MAPS_TEAM_ID", "")
         monkeypatch.setenv("APPLE_MAPS_KEY_ID", "KEY1234567")
         monkeypatch.setenv("APPLE_MAPS_P8_KEY", TEST_PRIVATE_KEY)
@@ -117,7 +117,7 @@ class TestAppleMapsClientInit:
 class TestGeocode:
     def test_geocode_success(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/geocode").respond(
             json=SAMPLE_GEOCODE_RESPONSE
@@ -132,7 +132,7 @@ class TestGeocode:
 
     def test_geocode_with_params(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get("https://maps-api.apple.com/v1/geocode").respond(
             json=SAMPLE_GEOCODE_RESPONSE
@@ -146,7 +146,7 @@ class TestGeocode:
         assert "limitToCountries=US" in str(request.url)
         assert "lang=en-US" in str(request.url)
 
-    def test_geocode_empty_query(self, apple_client: AppleMapsClient):
+    def test_geocode_empty_query(self, apple_client: AppleMapsClient) -> None:
         with pytest.raises(ValueError, match="query must be provided"):
             apple_client.geocode("")
 
@@ -154,7 +154,7 @@ class TestGeocode:
 class TestReverseGeocode:
     def test_reverse_geocode_success(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/reverseGeocode").respond(
             json=SAMPLE_GEOCODE_RESPONSE
@@ -167,7 +167,7 @@ class TestReverseGeocode:
 
     def test_reverse_geocode_sends_loc_param(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get("https://maps-api.apple.com/v1/reverseGeocode").respond(
             json=SAMPLE_GEOCODE_RESPONSE
@@ -184,7 +184,7 @@ class TestReverseGeocode:
 class TestSearch:
     def test_search_success(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/search").respond(
             json=SAMPLE_SEARCH_RESPONSE
@@ -199,7 +199,7 @@ class TestSearch:
 
     def test_search_with_params(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get("https://maps-api.apple.com/v1/search").respond(
             json=SAMPLE_SEARCH_RESPONSE
@@ -222,7 +222,7 @@ class TestSearch:
 
     def test_search_with_lat_lng(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get("https://maps-api.apple.com/v1/search").respond(
             json=SAMPLE_SEARCH_RESPONSE
@@ -237,7 +237,7 @@ class TestSearch:
 
     def test_search_with_user_lat_lng(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get("https://maps-api.apple.com/v1/search").respond(
             json=SAMPLE_SEARCH_RESPONSE
@@ -250,11 +250,13 @@ class TestSearch:
         assert "userLocation=37.334" in str(request.url)
         assert "-122.009" in str(request.url)
 
-    def test_search_user_lat_without_user_lng(self, apple_client: AppleMapsClient):
+    def test_search_user_lat_without_user_lng(
+        self, apple_client: AppleMapsClient
+    ) -> None:
         with pytest.raises(AssertionError, match="lat and lng must both"):
             apple_client.search(query="coffee", user_lat=37.334)
 
-    def test_lat_lng_to_apple_str_requires_both(self):
+    def test_lat_lng_to_apple_str_requires_both(self) -> None:
         with pytest.raises(AssertionError, match="lat and lng must both"):
             _lat_lng_to_apple_str(lat=37.334)
 
@@ -266,7 +268,7 @@ class TestSearch:
 
     def test_search_with_region(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get("https://maps-api.apple.com/v1/search").respond(
             json=SAMPLE_SEARCH_RESPONSE
@@ -292,13 +294,13 @@ class TestSearch:
         assert "-122.5" in str(request.url)
         assert "searchRegionPriority=required" in str(request.url)
 
-    def test_search_empty_query(self, apple_client: AppleMapsClient):
+    def test_search_empty_query(self, apple_client: AppleMapsClient) -> None:
         with pytest.raises(ValueError, match="query must be provided"):
             apple_client.search(query="")
 
     def test_search_with_page_token_only(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get("https://maps-api.apple.com/v1/search").respond(
             json=SAMPLE_SEARCH_RESPONSE
@@ -316,7 +318,7 @@ class TestSearch:
 class TestAutocomplete:
     def test_autocomplete_success(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/searchAutocomplete").respond(
             json=SAMPLE_AUTOCOMPLETE_RESPONSE
@@ -330,7 +332,7 @@ class TestAutocomplete:
 
     def test_autocomplete_with_country_filter(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get(
             "https://maps-api.apple.com/v1/searchAutocomplete"
@@ -349,7 +351,7 @@ class TestAutocomplete:
 
     def test_autocomplete_with_lat_lng(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get(
             "https://maps-api.apple.com/v1/searchAutocomplete"
@@ -362,7 +364,7 @@ class TestAutocomplete:
         assert "searchLocation=37.334" in str(request.url)
         assert "-122.009" in str(request.url)
 
-    def test_autocomplete_empty_query(self, apple_client: AppleMapsClient):
+    def test_autocomplete_empty_query(self, apple_client: AppleMapsClient) -> None:
         with pytest.raises(ValueError, match="query must be provided"):
             apple_client.autocomplete(query="")
 
@@ -370,7 +372,7 @@ class TestAutocomplete:
 class TestAuthentication:
     def test_bearer_token_sent(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         route = httpx2_mock.get("https://maps-api.apple.com/v1/geocode").respond(
             json=SAMPLE_GEOCODE_RESPONSE
@@ -384,7 +386,7 @@ class TestAuthentication:
 
     def test_token_cached(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         token_route = mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/geocode").respond(
             json=SAMPLE_GEOCODE_RESPONSE
@@ -398,20 +400,22 @@ class TestAuthentication:
 
     def test_create_token(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         token = apple_client.create_token()
         assert token == "test_access_token"
 
     def test_create_mapkit_token_returns_jwt(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         token = apple_client.create_mapkit_token()
         # must be the raw JWT, not the exchanged access token — no /v1/token call
         assert token == "test_jwt"
         assert not httpx2_mock.calls
 
-    def test_create_mapkit_token_default_ttl(self, monkeypatch: pytest.MonkeyPatch):
+    def test_create_mapkit_token_default_ttl(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         client = AppleMapsClient(
             team_id="TEAM123456",
             key_id="KEY1234567",
@@ -427,7 +431,9 @@ class TestAuthentication:
         client.create_mapkit_token()
         assert captured["ttl_seconds"] == 60 * 60
 
-    def test_create_mapkit_token_custom_ttl(self, monkeypatch: pytest.MonkeyPatch):
+    def test_create_mapkit_token_custom_ttl(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         client = AppleMapsClient(
             team_id="TEAM123456",
             key_id="KEY1234567",
@@ -447,7 +453,7 @@ class TestAuthentication:
 class TestErrorHandling:
     def test_http_error_raises(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/geocode").respond(
             500, json={"error": "Server error"}
@@ -458,7 +464,7 @@ class TestErrorHandling:
 
     def test_payment_required_no_retry(
         self, apple_client: AppleMapsClient, httpx2_mock: respx.Router
-    ):
+    ) -> None:
         mock_token(httpx2_mock)
         httpx2_mock.get("https://maps-api.apple.com/v1/geocode").respond(
             402, json={"error": "Payment required"}

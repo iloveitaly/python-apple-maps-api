@@ -4,7 +4,18 @@ version = "0.2.1"
 description = "A modern Python client for the Apple Maps Server API with automatic JWT management and type safety"
 keywords = ["apple-maps", "geocoding", "search", "geolocation"]
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
 requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
 dependencies = [
     "pydantic>=2.12.3",
     "tenacity>=9.1.2",
@@ -17,7 +28,8 @@ authors = [{ name = "Michael Bianco", email = "mike@mikebian.co" }]
 urls = { "Repository" = "https://github.com/iloveitaly/apple-maps-api", "Documentation" = "https://iloveitaly.github.io/python-apple-maps-api/" }
 
 [build-system]
-requires = ["uv_build>=0.11.17,<0.14"]
+# Upper bound tracks the next uv minor. Bump it when a new minor is released.
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -26,13 +38,16 @@ module-root = ""
 
 [dependency-groups]
 dev = [
-    "pytest>=8.3.4",
-    "pyright[nodejs]>=1.1.408",
-    "ruff>=0.15.15",
-    "coverage>=7.14.1",
-    "pytest-cov>=7.0.0",
+    "pytest>=9.2.0",
+    "ty>=1.4.0",
+    "ruff>=0.17.7",
+    "coverage>=7.18.0",
+    "pytest-cov>=7.1.0",
     "covdefaults>=2.3.0",
     "pytest-httpx2>=1.0.0",
+    "respx>=0.23.1",
+    "cryptography>=51.0.1",
+    "beautiful-traceback>=1.0.2; python_version >= '3.12'",
 ]
 # Sphinx toolchain for local/CI docs builds — not a published package extra
 docs = [
@@ -46,13 +61,9 @@ docs = [
     "sphinx-llm",
 ]
 
-[tool.pyright]
-exclude = ["examples/", "playground/", "tmp/", ".venv/"]
-# Unpack[TypedDict] kwargs: reject unknown keyword arguments
-reportCallIssue = "error"
-
-[tool.pytest.ini_options]
-addopts = "--cov --cov-report=term-missing --cov-report=html:tmp/htmlcov"
+[tool.pytest]
+addopts = ["--cov", "--cov-report=term-missing", "--cov-report=html:tmp/htmlcov"]
+testpaths = ["tests"]
 
 [tool.coverage.run]
 plugins = ["covdefaults"]

@@ -265,14 +265,18 @@ class AutocompleteResult(BaseModel):
     @property
     def completionTitle(self) -> str | None:
         """Primary display text (e.g. place name or street address)."""
-        return self.displayLines[0] if self.displayLines else None
+        return (
+            self.displayLines[0]
+            if self.displayLines is not None and self.displayLines
+            else None
+        )
 
     @property
     def completionSubtitle(self) -> str | None:
         """Secondary display text (e.g. city, state)."""
         return (
             self.displayLines[1]
-            if self.displayLines and len(self.displayLines) > 1
+            if self.displayLines is not None and len(self.displayLines) > 1
             else None
         )
 
