@@ -46,7 +46,7 @@ def _place_to_geocode_result(
     postal_code = postal_code_override or (addr.postCode if addr else None)
 
     formatted_address = None
-    if place.formattedAddressLines:
+    if place.formattedAddressLines is not None and place.formattedAddressLines:
         formatted_address = ", ".join(place.formattedAddressLines)
 
     return GeocodeResult(

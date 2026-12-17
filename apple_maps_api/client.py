@@ -41,7 +41,7 @@ from apple_maps_api.models import (
 log = logging.getLogger(__name__)
 
 
-def _csv(value: str | Sequence | None) -> str | None:
+def _csv(value: str | Sequence[object] | None) -> str | None:
     """Serialize a string or sequence of values to Apple's comma-separated form."""
     if value is None:
         return None
@@ -93,10 +93,8 @@ def _is_retryable_http_error(exception: BaseException) -> bool:
         return False
 
     if isinstance(exception, httpx2.HTTPStatusError):
-        status = (
-            exception.response.status_code if exception.response is not None else None
-        )
-        return status == 429 or (status is not None and status >= 500)
+        status = exception.response.status_code
+        return status == 429 or status >= 500
 
     return True
 
@@ -140,8 +138,8 @@ class GeocodeOptionsLatLng(_GeocodeOptionsBase, total=False):
 class GeocodeOptions(_GeocodeOptionsBase, total=False):
     """All optional kwargs for :meth:`AppleMapsClient.geocode`."""
 
-    lat: float
-    lng: float
+    lat: float | None
+    lng: float | None
 
 
 # Location bias is optional; when set both lat and lng are required.
@@ -185,8 +183,8 @@ class SearchOptionsLatLng(_SearchOptionsBase, total=False):
 class SearchOptions(_SearchOptionsBase, total=False):
     """All optional kwargs for :meth:`AppleMapsClient.search`."""
 
-    lat: float
-    lng: float
+    lat: float | None
+    lng: float | None
 
 
 class _AutocompleteOptionsBase(TypedDict, total=False):
@@ -221,8 +219,8 @@ class AutocompleteOptionsLatLng(_AutocompleteOptionsBase, total=False):
 class AutocompleteOptions(_AutocompleteOptionsBase, total=False):
     """All optional kwargs for :meth:`AppleMapsClient.autocomplete`."""
 
-    lat: float
-    lng: float
+    lat: float | None
+    lng: float | None
 
 
 class AppleMapsClient:
@@ -234,7 +232,7 @@ class AppleMapsClient:
 
     def __init__(
         self, *, team_id: str, key_id: str, private_key: str, origin: str | None = None
-    ):
+    ) -> None:
         """Initialize the client.
 
         :param team_id: Apple Developer Team ID (10-character string).
@@ -330,7 +328,7 @@ class AppleMapsClient:
             "exp": now + ttl_seconds,
         }
 
-        if self.origin:
+        if bool(self.origin):
             payload["origin"] = self.origin
 
         # ES256 + kid required by Apple Maps token spec (link in docstring above)
@@ -375,7 +373,7 @@ class AppleMapsClient:
         https://developer.apple.com/documentation/applemapsserverapi/creating-and-using-tokens-with-maps-server-api
         https://developer.apple.com/documentation/applemapsserverapi/-v1-token
         """
-        if self._access_token and time.time() < self._token_expires_at - 60:
+        if self._access_token is not None and time.time() < self._token_expires_at - 60:
             return self._access_token
 
         auth_jwt = self._create_jwt()
@@ -429,7 +427,9 @@ class AppleMapsClient:
         response = httpx2.get(url, params=params, headers=headers, timeout=_TIMEOUT)
         response.raise_for_status()
 
-        return response.json()
+        data: object = response.json()
+        assert isinstance(data, dict)
+        return {str(k): v for k, v in data.items()}
 
     @overload
     def geocode(
@@ -438,7 +438,12 @@ class AppleMapsClient:
 
     @overload
     def geocode(
-        self, query: str, **kwargs: Unpack[_GeocodeOptionsBase]
+        self,
+        query: str,
+        *,
+        lat: None = None,
+        lng: None = None,
+        **kwargs: Unpack[_GeocodeOptionsBase],
     ) -> PlaceResults: ...
 
     def geocode(self, query: str, **kwargs: Unpack[GeocodeOptions]) -> PlaceResults:
@@ -511,7 +516,12 @@ class AppleMapsClient:
 
     @overload
     def search(
-        self, query: str = "", **kwargs: Unpack[_SearchOptionsBase]
+        self,
+        query: str = "",
+        *,
+        lat: None = None,
+        lng: None = None,
+        **kwargs: Unpack[_SearchOptionsBase],
     ) -> SearchResponse: ...
 
     def search(
@@ -553,7 +563,7 @@ class AppleMapsClient:
         :param exclude_address_categories: Address categories to exclude.
         """
         page_token = kwargs.get("page_token")
-        if page_token:
+        if page_token is not None and page_token:
             # Apple: pageToken requests must not include q, enablePagination, etc.
             raw = self._make_request("/v1/search", {"pageToken": page_token})
             return SearchResponse.model_validate(raw)
@@ -581,7 +591,7 @@ class AppleMapsClient:
             "includeAddressCategories": _csv(kwargs.get("include_address_categories")),
             "excludeAddressCategories": _csv(kwargs.get("exclude_address_categories")),
         }
-        if kwargs.get("enable_pagination"):
+        if kwargs.get("enable_pagination") is True:
             raw_params["enablePagination"] = "true"
 
         params: dict[str, str] = dict(f.compact(raw_params))
@@ -596,7 +606,12 @@ class AppleMapsClient:
 
     @overload
     def autocomplete(
-        self, query: str, **kwargs: Unpack[_AutocompleteOptionsBase]
+        self,
+        query: str,
+        *,
+        lat: None = None,
+        lng: None = None,
+        **kwargs: Unpack[_AutocompleteOptionsBase],
     ) -> SearchAutocompleteResponse: ...
 
     def autocomplete(
@@ -688,7 +703,7 @@ class AppleMapsClient:
         """
         if isinstance(completion, AutocompleteResult):
             url_str = completion.completionUrl
-            if not url_str:
+            if url_str is None or not url_str:
                 raise ValueError("AutocompleteResult has no completionUrl.")
         else:
             url_str = completion

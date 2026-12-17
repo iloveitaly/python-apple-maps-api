@@ -1,7 +1,19 @@
+
+# Line recipes and [script] recipes both use zsh with strict mode.
+set shell := ["zsh", "-euo", "pipefail", "-c"]
+set script-interpreter := ["zsh", "-euo", "pipefail"]
+
+# Ensure gh commands never trigger an interactive pager
+export GH_PAGER := "cat"
+
 # Set up the Python environment, done automatically for you when using direnv
 setup:
     [ -f .env ] || cp .env-example .env
-    uv venv && uv sync
+    uv venv --allow-existing && uv sync
+    # Calling the CLI tool installs a .pth file into the virtualenv for nice tracebacks
+    if uv pip show beautiful-traceback >/dev/null 2>&1; then uv run beautiful-traceback; fi
+    # Keep IDE-specific rule files and ignore entries in sync with instructions.md
+    if [ -f instructions.md ]; then uvx llm-ide-rules explode && uvx llm-ide-rules ignores; fi
     @echo "activate: source ./.venv/bin/activate"
 
 # Start docker services
@@ -9,9 +21,33 @@ docker_up:
     docker compose up -d --wait
 
 docker_down:
-	docker compose down
+    docker compose down
 
-# Run tests
+# Switch stale mise backends, upgrade tool versions and python dependencies, and optionally bump pyproject.toml constraints
+[script]
+[arg("bump_constraints", long="bump-constraints", value="true", help="Bump pyproject.toml minimum constraints using uv-bump")]
+upgrade bump_constraints="false":
+    # A system-managed mise binary (for example /usr/local/bin/mise) cannot replace itself.
+    # Keep going so tool and dependency upgrades still run.
+    mise self-update --yes || echo "mise self-update skipped"
+    # Upgrade keeps the backend recorded in mise.lock. Switch first so the bump installs from the registry's current backend.
+    mise backends switch --yes
+    mise upgrade --yes --local
+    # Upgrade rewrites the current platform. Lock refreshes the other lockfile_platforms entries.
+    mise lock
+    uv sync --all-groups --all-extras -U
+
+    # Re-explode local instructions.md. Do not re-download; download's default repo
+    # is not the python-package-prompts repo this template copies from, and a
+    # download would replace project-specific edits.
+    if [ -f instructions.md ]; then uvx llm-ide-rules explode && uvx llm-ide-rules ignores; fi
+
+    if [ "{{bump_constraints}}" = "true" ]; then
+        echo "Bumping pyproject.toml minimum constraints with uv-bump..."
+        uvx uv-bump -v
+    fi
+
+
 test:
     uv run pytest -v
 
@@ -34,27 +70,32 @@ lint FILES=".":
         uv run ruff check --output-format=github {{FILES}} || exit_code=$?
         uv run ruff format --check {{FILES}} || exit_code=$?
 
-        uv run pyright {{FILES}} --outputjson > pyright_report.json || exit_code=$?
-        jq -r \
-            --arg root "$GITHUB_WORKSPACE/" \
-            '
-                .generalDiagnostics[] |
-                .file as $file |
-                ($file | sub("^\\Q\($root)\\E"; "")) as $rel_file |
-                "::\(.severity) file=\($rel_file),line=\(.range.start.line),endLine=\(.range.end.line),col=\(.range.start.character),endColumn=\(.range.end.character)::\($rel_file):\(.range.start.line): \(.message)"
-            ' < pyright_report.json
-        rm pyright_report.json
+        uv run ty check --output-format=github {{FILES}} || exit_code=$?
     else
         # Local mode: regular output
         uv run ruff check {{FILES}} || exit_code=$?
         uv run ruff format --check {{FILES}} || exit_code=$?
-        uv run pyright {{FILES}} || exit_code=$?
+        uv run ty check {{FILES}} || exit_code=$?
     fi
+
+    # Scan git history for secrets. `just gitleaks_baseline` writes .gitleaksignore.
+    # scan active branch history only so gh-pages Sphinx HTML docs are not scanned
+    gitleaks git --no-banner --redact=20 --log-opts="HEAD" || exit_code=$?
 
     if [ $exit_code -ne 0 ]; then
         echo "One or more linting checks failed"
         exit 1
     fi
+
+# Write current gitleaks findings to .gitleaksignore
+[script]
+gitleaks_baseline:
+    tmp=$(mktemp)
+    # gitleaks exits 1 when it finds secrets; that's expected while baselining
+    gitleaks git --no-banner --redact=20 --report-format json --report-path="$tmp" || true
+    jq -r '(. // [])[] | .Fingerprint' "$tmp" | sort > .gitleaksignore
+    rm -f "$tmp"
+    echo "Wrote $(wc -l < .gitleaksignore | tr -d ' ') fingerprints to .gitleaksignore"
 
 # Automatically fix linting errors
 lint-fix:
@@ -70,7 +111,7 @@ clean:
 # Update copier template
 update_from_upstream_template:
     uv tool run --with jinja2_shell_extension \
-        copier@latest update --vcs-ref=HEAD --trust --skip-tasks --skip-answered
+        copier@latest update --answers-file .copier-answers.yml --vcs-ref=HEAD --trust --skip-tasks --skip-answered
 
 # set publish permissions, update metadata, and protect master; all in one command
 github_setup: github_repo_permissions_create github_repo_set_metadata github_ruleset_protect_master_create
@@ -104,6 +145,14 @@ github_ruleset_protect_master_delete:
     ruleset_id=$(gh api repos/$repo/rulesets --jq ".[] | select(.name == \"$ruleset_name\") | .id") && \
     (([ -n "${ruleset_id}" ] || (echo "No ruleset found" && exit 0)) || gh api --method DELETE repos/$repo/rulesets/$ruleset_id)
 
+# allow squash merges only: disable merge commits and rebase merges
+github_enforce_squash_merge:
+  gh api --method PATCH repos/$(just _github_repo) \
+    -F allow_squash_merge=true \
+    -F allow_merge_commit=false \
+    -F allow_rebase_merge=false \
+    -F delete_branch_on_merge=true
+
 # adds github ruleset to prevent --force and other destructive actions on the github main branch
 github_ruleset_protect_master_create: github_ruleset_protect_master_delete
   gh api --method POST repos/$(just _github_repo)/rulesets --input - <<< '{{GITHUB_PROTECT_MASTER_RULESET}}'
@@ -133,8 +182,7 @@ github_last_build_failure:
     if [[ "$CONCLUSION" == "success" ]]; then
         echo "latest build succeeded"
     else
-        # Force cat pager to output logs directly to terminal
-        GH_PAGER=cat gh run view "$ID" --log-failed
+        gh run view "$ID" --log-failed
     fi
 
 # Rerun only failed jobs for the last failed 'build' workflow for the current branch
