@@ -211,11 +211,11 @@ data-aria-dark="Switch to auto color mode">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">apple_maps_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppleMapsClient</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="n">client</span> <span class="o">=</span> <span class="n">AppleMapsClient</span><span class="p">(</span>
-</span><span data-line="4">    <span class="n">team_id</span><span class="o">=</span><span class="s2">&quot;YOUR_TEAM_ID&quot;</span><span class="p">,</span>
-</span><span data-line="5">    <span class="n">key_id</span><span class="o">=</span><span class="s2">&quot;YOUR_KEY_ID&quot;</span><span class="p">,</span>
-</span><span data-line="6">    <span class="n">private_key</span><span class="o">=</span><span class="s2">&quot;&quot;&quot;-----BEGIN PRIVATE KEY-----</span>
+</span><span data-line="4">    <span class="n">team_id</span><span class="o">=</span><span class="s2">"YOUR_TEAM_ID"</span><span class="p">,</span>
+</span><span data-line="5">    <span class="n">key_id</span><span class="o">=</span><span class="s2">"YOUR_KEY_ID"</span><span class="p">,</span>
+</span><span data-line="6">    <span class="n">private_key</span><span class="o">=</span><span class="s2">"""-----BEGIN PRIVATE KEY-----</span>
 </span><span data-line="7"><span class="s2">...</span>
-</span><span data-line="8"><span class="s2">-----END PRIVATE KEY-----&quot;&quot;&quot;</span><span class="p">,</span>
+</span><span data-line="8"><span class="s2">-----END PRIVATE KEY-----"""</span><span class="p">,</span>
 </span><span data-line="9"><span class="p">)</span>
 </span></pre></div>
 </div>
@@ -255,16 +255,16 @@ data-aria-dark="Switch to auto color mode">
 <section id="geocoding">
 <h3>Geocoding<a class="headerlink" href="#geocoding" title="Link to this heading">#</a></h3>
 <p>Convert an address string to coordinates:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">results</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">geocode</span><span class="p">(</span><span class="s2">&quot;1 Apple Park Way, Cupertino, CA&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">results</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">geocode</span><span class="p">(</span><span class="s2">"1 Apple Park Way, Cupertino, CA"</span><span class="p">)</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="k">for</span> <span class="n">place</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
-</span><span data-line="4">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">coordinate</span><span class="o">.</span><span class="n">latitude</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">coordinate</span><span class="o">.</span><span class="n">longitude</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span data-line="4">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">coordinate</span><span class="o">.</span><span class="n">latitude</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">coordinate</span><span class="o">.</span><span class="n">longitude</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span><span data-line="5">
-</span><span data-line="6"><span class="c1"># place.name                              =&gt; &quot;1 Apple Park Way&quot;</span>
+</span><span data-line="6"><span class="c1"># place.name                              =&gt; "1 Apple Park Way"</span>
 </span><span data-line="7"><span class="c1"># place.coordinate.latitude               =&gt; 37.334859</span>
 </span><span data-line="8"><span class="c1"># place.coordinate.longitude              =&gt; -122.0090403</span>
-</span><span data-line="9"><span class="c1"># place.formattedAddressLines             =&gt; [&quot;1 Apple Park Way&quot;, &quot;Cupertino, CA  95014&quot;, &quot;United States&quot;]</span>
-</span><span data-line="10"><span class="c1"># place.structuredAddress.locality        =&gt; &quot;Cupertino&quot;</span>
+</span><span data-line="9"><span class="c1"># place.formattedAddressLines             =&gt; ["1 Apple Park Way", "Cupertino, CA  95014", "United States"]</span>
+</span><span data-line="10"><span class="c1"># place.structuredAddress.locality        =&gt; "Cupertino"</span>
 </span></pre></div>
 </div>
 </section>
@@ -276,24 +276,24 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="3"><span class="k">if</span> <span class="n">results</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
 </span><span data-line="4">    <span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">formattedAddressLines</span><span class="p">)</span>
 </span><span data-line="5">
-</span><span data-line="6"><span class="c1"># place.formattedAddressLines      =&gt; [&quot;Apple Park&quot;, &quot;1 Apple Park Way&quot;, &quot;Cupertino, CA  95014&quot;, &quot;United States&quot;]</span>
-</span><span data-line="7"><span class="c1"># place.structuredAddress.locality =&gt; &quot;Cupertino&quot;</span>
-</span><span data-line="8"><span class="c1"># place.structuredAddress.postCode =&gt; &quot;95014&quot;</span>
+</span><span data-line="6"><span class="c1"># place.formattedAddressLines      =&gt; ["Apple Park", "1 Apple Park Way", "Cupertino, CA  95014", "United States"]</span>
+</span><span data-line="7"><span class="c1"># place.structuredAddress.locality =&gt; "Cupertino"</span>
+</span><span data-line="8"><span class="c1"># place.structuredAddress.postCode =&gt; "95014"</span>
 </span></pre></div>
 </div>
 </section>
 <section id="place-search">
 <h3>Place Search<a class="headerlink" href="#place-search" title="Link to this heading">#</a></h3>
 <p>Search for points of interest near a location:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">results</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">&quot;pizza&quot;</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mf">37.3346</span><span class="p">,</span> <span class="n">lng</span><span class="o">=-</span><span class="mf">122.0090</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">results</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="s2">"pizza"</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mf">37.3346</span><span class="p">,</span> <span class="n">lng</span><span class="o">=-</span><span class="mf">122.0090</span><span class="p">)</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="k">for</span> <span class="n">place</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
-</span><span data-line="4">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">formattedAddressLines</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span data-line="4">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> - </span><span class="si">{</span><span class="n">place</span><span class="o">.</span><span class="n">formattedAddressLines</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </span><span data-line="5">
-</span><span data-line="6"><span class="c1"># results.results[0].name                  =&gt; &quot;Pizza My Heart&quot;</span>
-</span><span data-line="7"><span class="c1"># results.results[0].formattedAddressLines =&gt; [&quot;19409 Stevens Creek Blvd&quot;, &quot;Cupertino, CA  95014&quot;, &quot;United States&quot;]</span>
-</span><span data-line="8"><span class="c1"># results.results[1].name                  =&gt; &quot;Mountain Mike&#39;s Pizza&quot;</span>
-</span><span data-line="9"><span class="c1"># results.results[2].name                  =&gt; &quot;Pizz&#39;a Chicago&quot;</span>
+</span><span data-line="6"><span class="c1"># results.results[0].name                  =&gt; "Pizza My Heart"</span>
+</span><span data-line="7"><span class="c1"># results.results[0].formattedAddressLines =&gt; ["19409 Stevens Creek Blvd", "Cupertino, CA  95014", "United States"]</span>
+</span><span data-line="8"><span class="c1"># results.results[1].name                  =&gt; "Mountain Mike's Pizza"</span>
+</span><span data-line="9"><span class="c1"># results.results[2].name                  =&gt; "Pizz'a Chicago"</span>
 </span></pre></div>
 </div>
 </section>
@@ -301,8 +301,8 @@ data-aria-dark="Switch to auto color mode">
 <h3>Address Autocomplete<a class="headerlink" href="#address-autocomplete" title="Link to this heading">#</a></h3>
 <p>Provide search completions for a partial query and filter by country:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">results</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">autocomplete</span><span class="p">(</span>
-</span><span data-line="2">    <span class="s2">&quot;1 Apple Park&quot;</span><span class="p">,</span>
-</span><span data-line="3">    <span class="n">limit_to_countries</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;US&quot;</span><span class="p">],</span>
+</span><span data-line="2">    <span class="s2">"1 Apple Park"</span><span class="p">,</span>
+</span><span data-line="3">    <span class="n">limit_to_countries</span><span class="o">=</span><span class="p">[</span><span class="s2">"US"</span><span class="p">],</span>
 </span><span data-line="4">    <span class="n">lat</span><span class="o">=</span><span class="mf">37.3346</span><span class="p">,</span>
 </span><span data-line="5">    <span class="n">lng</span><span class="o">=-</span><span class="mf">122.0090</span><span class="p">,</span>
 </span><span data-line="6"><span class="p">)</span>
@@ -310,9 +310,9 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="8"><span class="k">for</span> <span class="n">completion</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">results</span><span class="p">:</span>
 </span><span data-line="9">    <span class="nb">print</span><span class="p">(</span><span class="n">completion</span><span class="o">.</span><span class="n">displayLines</span><span class="p">)</span>
 </span><span data-line="10">
-</span><span data-line="11"><span class="c1"># results.results[0].displayLines =&gt; [&quot;1 Apple Park Way&quot;, &quot;Cupertino, CA, United States&quot;]</span>
-</span><span data-line="12"><span class="c1"># results.results[1].displayLines =&gt; [&quot;1 Apple Hill Dr&quot;, &quot;Natick, MA, United States&quot;]</span>
-</span><span data-line="13"><span class="c1"># results.results[0].completionUrl =&gt; &quot;/v1/search?q=1%20Apple%20Park%20Way...&quot;</span>
+</span><span data-line="11"><span class="c1"># results.results[0].displayLines =&gt; ["1 Apple Park Way", "Cupertino, CA, United States"]</span>
+</span><span data-line="12"><span class="c1"># results.results[1].displayLines =&gt; ["1 Apple Hill Dr", "Natick, MA, United States"]</span>
+</span><span data-line="13"><span class="c1"># results.results[0].completionUrl =&gt; "/v1/search?q=1%20Apple%20Park%20Way..."</span>
 </span></pre></div>
 </div>
 <p>Multi-value filters (countries, categories, result types, …) accept a list; a single string still works.</p>
@@ -344,15 +344,15 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="8"><span class="p">)</span>
 </span><span data-line="9">
 </span><span data-line="10"><span class="n">results</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">search</span><span class="p">(</span>
-</span><span data-line="11">    <span class="s2">&quot;coffee&quot;</span><span class="p">,</span>
+</span><span data-line="11">    <span class="s2">"coffee"</span><span class="p">,</span>
 </span><span data-line="12">    <span class="n">lat</span><span class="o">=</span><span class="mf">37.3346</span><span class="p">,</span>
 </span><span data-line="13">    <span class="n">lng</span><span class="o">=-</span><span class="mf">122.0090</span><span class="p">,</span>
 </span><span data-line="14">    <span class="n">user_lat</span><span class="o">=</span><span class="mf">37.3317</span><span class="p">,</span>
 </span><span data-line="15">    <span class="n">user_lng</span><span class="o">=-</span><span class="mf">122.0307</span><span class="p">,</span>
 </span><span data-line="16">    <span class="n">search_region</span><span class="o">=</span><span class="n">region</span><span class="p">,</span>
 </span><span data-line="17">    <span class="n">search_region_priority</span><span class="o">=</span><span class="n">SearchRegionPriority</span><span class="o">.</span><span class="n">required</span><span class="p">,</span>
-</span><span data-line="18">    <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Cafe&quot;</span><span class="p">],</span>
-</span><span data-line="19">    <span class="n">limit_to_countries</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;US&quot;</span><span class="p">],</span>
+</span><span data-line="18">    <span class="n">categories</span><span class="o">=</span><span class="p">[</span><span class="s2">"Cafe"</span><span class="p">],</span>
+</span><span data-line="19">    <span class="n">limit_to_countries</span><span class="o">=</span><span class="p">[</span><span class="s2">"US"</span><span class="p">],</span>
 </span><span data-line="20"><span class="p">)</span>
 </span></pre></div>
 </div>
@@ -363,21 +363,21 @@ data-aria-dark="Switch to auto color mode">
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">apple_maps_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">geocode_postal_code</span><span class="p">,</span> <span class="n">geocode_coordinates</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="c1"># Geocode a postal code</span>
-</span><span data-line="4"><span class="n">result</span> <span class="o">=</span> <span class="n">geocode_postal_code</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">postal_code</span><span class="o">=</span><span class="s2">&quot;95014&quot;</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">&quot;US&quot;</span><span class="p">)</span>
+</span><span data-line="4"><span class="n">result</span> <span class="o">=</span> <span class="n">geocode_postal_code</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">postal_code</span><span class="o">=</span><span class="s2">"95014"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">"US"</span><span class="p">)</span>
 </span><span data-line="5"><span class="c1"># result.lat              =&gt; 37.2895111</span>
 </span><span data-line="6"><span class="c1"># result.lon              =&gt; -122.0811912</span>
-</span><span data-line="7"><span class="c1"># result.city             =&gt; &quot;Cupertino&quot;</span>
-</span><span data-line="8"><span class="c1"># result.state_code       =&gt; &quot;CA&quot;</span>
-</span><span data-line="9"><span class="c1"># result.postal_code      =&gt; &quot;95014&quot;</span>
-</span><span data-line="10"><span class="c1"># result.formatted_address =&gt; &quot;Cupertino, CA  95014, United States&quot;</span>
+</span><span data-line="7"><span class="c1"># result.city             =&gt; "Cupertino"</span>
+</span><span data-line="8"><span class="c1"># result.state_code       =&gt; "CA"</span>
+</span><span data-line="9"><span class="c1"># result.postal_code      =&gt; "95014"</span>
+</span><span data-line="10"><span class="c1"># result.formatted_address =&gt; "Cupertino, CA  95014, United States"</span>
 </span><span data-line="11">
 </span><span data-line="12"><span class="c1"># Reverse geocode coordinates</span>
 </span><span data-line="13"><span class="n">result</span> <span class="o">=</span> <span class="n">geocode_coordinates</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mf">37.3346</span><span class="p">,</span> <span class="n">lon</span><span class="o">=-</span><span class="mf">122.0090</span><span class="p">)</span>
-</span><span data-line="14"><span class="c1"># result.address1          =&gt; &quot;1 Apple Park Way&quot;</span>
-</span><span data-line="15"><span class="c1"># result.postal_code       =&gt; &quot;95014&quot;</span>
-</span><span data-line="16"><span class="c1"># result.city              =&gt; &quot;Cupertino&quot;</span>
-</span><span data-line="17"><span class="c1"># result.state_code        =&gt; &quot;CA&quot;</span>
-</span><span data-line="18"><span class="c1"># result.formatted_address =&gt; &quot;Apple Park, 1 Apple Park Way, Cupertino, CA  95014, United States&quot;</span>
+</span><span data-line="14"><span class="c1"># result.address1          =&gt; "1 Apple Park Way"</span>
+</span><span data-line="15"><span class="c1"># result.postal_code       =&gt; "95014"</span>
+</span><span data-line="16"><span class="c1"># result.city              =&gt; "Cupertino"</span>
+</span><span data-line="17"><span class="c1"># result.state_code        =&gt; "CA"</span>
+</span><span data-line="18"><span class="c1"># result.formatted_address =&gt; "Apple Park, 1 Apple Park Way, Cupertino, CA  95014, United States"</span>
 </span></pre></div>
 </div>
 </section>
@@ -390,22 +390,22 @@ data-aria-dark="Switch to auto color mode">
 </div></blockquote>
 <section id="geocoding-a-postal-code">
 <h3>Geocoding a postal code<a class="headerlink" href="#geocoding-a-postal-code" title="Link to this heading">#</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">result</span> <span class="o">=</span> <span class="n">geocode_postal_code</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">postal_code</span><span class="o">=</span><span class="s2">&quot;10001&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">result</span> <span class="o">=</span> <span class="n">geocode_postal_code</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">postal_code</span><span class="o">=</span><span class="s2">"10001"</span><span class="p">)</span>
 </span><span data-line="2"><span class="c1"># result.lat             =&gt; 40.7504876</span>
 </span><span data-line="3"><span class="c1"># result.lon             =&gt; -74.0025705</span>
-</span><span data-line="4"><span class="c1"># result.city            =&gt; &quot;New York&quot;</span>
-</span><span data-line="5"><span class="c1"># result.state_code      =&gt; &quot;NY&quot;</span>
-</span><span data-line="6"><span class="c1"># result.postal_code     =&gt; &quot;10001&quot;</span>
-</span><span data-line="7"><span class="c1"># result.formatted_address =&gt; &quot;New York, NY  10001, United States&quot;</span>
+</span><span data-line="4"><span class="c1"># result.city            =&gt; "New York"</span>
+</span><span data-line="5"><span class="c1"># result.state_code      =&gt; "NY"</span>
+</span><span data-line="6"><span class="c1"># result.postal_code     =&gt; "10001"</span>
+</span><span data-line="7"><span class="c1"># result.formatted_address =&gt; "New York, NY  10001, United States"</span>
 </span></pre></div>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">result</span> <span class="o">=</span> <span class="n">geocode_postal_code</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">postal_code</span><span class="o">=</span><span class="s2">&quot;90210&quot;</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">result</span> <span class="o">=</span> <span class="n">geocode_postal_code</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">postal_code</span><span class="o">=</span><span class="s2">"90210"</span><span class="p">)</span>
 </span><span data-line="2"><span class="c1"># result.lat             =&gt; 34.1025226</span>
 </span><span data-line="3"><span class="c1"># result.lon             =&gt; -118.4167959</span>
-</span><span data-line="4"><span class="c1"># result.city            =&gt; &quot;Los Angeles&quot;   # NOT &quot;Beverly Hills&quot;</span>
-</span><span data-line="5"><span class="c1"># result.state_code      =&gt; &quot;CA&quot;</span>
-</span><span data-line="6"><span class="c1"># result.postal_code     =&gt; &quot;90210&quot;</span>
-</span><span data-line="7"><span class="c1"># result.formatted_address =&gt; &quot;Beverly Hills, CA  90210, United States&quot;</span>
+</span><span data-line="4"><span class="c1"># result.city            =&gt; "Los Angeles"   # NOT "Beverly Hills"</span>
+</span><span data-line="5"><span class="c1"># result.state_code      =&gt; "CA"</span>
+</span><span data-line="6"><span class="c1"># result.postal_code     =&gt; "90210"</span>
+</span><span data-line="7"><span class="c1"># result.formatted_address =&gt; "Beverly Hills, CA  90210, United States"</span>
 </span></pre></div>
 </div>
 </section>
@@ -413,11 +413,11 @@ data-aria-dark="Switch to auto color mode">
 <h3>Reverse geocoding coordinates<a class="headerlink" href="#reverse-geocoding-coordinates" title="Link to this heading">#</a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Times Square, NYC</span>
 </span><span data-line="2"><span class="n">result</span> <span class="o">=</span> <span class="n">geocode_coordinates</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">lat</span><span class="o">=</span><span class="mf">40.7589</span><span class="p">,</span> <span class="n">lon</span><span class="o">=-</span><span class="mf">73.9851</span><span class="p">)</span>
-</span><span data-line="3"><span class="c1"># result.address1          =&gt; &quot;1552–1568 Broadway&quot;</span>
-</span><span data-line="4"><span class="c1"># result.postal_code       =&gt; &quot;10036&quot;</span>
-</span><span data-line="5"><span class="c1"># result.city              =&gt; &quot;New York&quot;</span>
-</span><span data-line="6"><span class="c1"># result.state_code        =&gt; &quot;NY&quot;</span>
-</span><span data-line="7"><span class="c1"># result.formatted_address =&gt; &quot;Times Square, 1552–1568 Broadway, New York, NY  10036, United States&quot;</span>
+</span><span data-line="3"><span class="c1"># result.address1          =&gt; "1552–1568 Broadway"</span>
+</span><span data-line="4"><span class="c1"># result.postal_code       =&gt; "10036"</span>
+</span><span data-line="5"><span class="c1"># result.city              =&gt; "New York"</span>
+</span><span data-line="6"><span class="c1"># result.state_code        =&gt; "NY"</span>
+</span><span data-line="7"><span class="c1"># result.formatted_address =&gt; "Times Square, 1552–1568 Broadway, New York, NY  10036, United States"</span>
 </span></pre></div>
 </div>
 </section>
@@ -425,53 +425,53 @@ data-aria-dark="Switch to auto color mode">
 <span id="raw-reverse_geocode-response--full-structuredaddress"></span><h3>Raw <code class="docutils literal notranslate"><span class="pre">reverse_geocode</span></code> response — full <code class="docutils literal notranslate"><span class="pre">structuredAddress</span></code><a class="headerlink" href="#raw-reverse-geocode-response-full-structuredaddress" title="Link to this heading">#</a></h3>
 <p>Apple Park, Cupertino CA (<code class="docutils literal notranslate"><span class="pre">37.3346,</span> <span class="pre">-122.0090</span></code>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">place</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">reverse_geocode</span><span class="p">(</span><span class="n">lat</span><span class="o">=</span><span class="mf">37.3346</span><span class="p">,</span> <span class="n">lng</span><span class="o">=-</span><span class="mf">122.0090</span><span class="p">)</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span data-line="2"><span class="c1"># place.name                                      =&gt; &quot;Apple Park&quot;</span>
-</span><span data-line="3"><span class="c1"># place.formattedAddressLines                     =&gt; [&quot;Apple Park&quot;, &quot;1 Apple Park Way&quot;, &quot;Cupertino, CA  95014&quot;, &quot;United States&quot;]</span>
-</span><span data-line="4"><span class="c1"># place.structuredAddress.administrativeArea      =&gt; &quot;California&quot;</span>
-</span><span data-line="5"><span class="c1"># place.structuredAddress.administrativeAreaCode  =&gt; &quot;CA&quot;</span>
+</span><span data-line="2"><span class="c1"># place.name                                      =&gt; "Apple Park"</span>
+</span><span data-line="3"><span class="c1"># place.formattedAddressLines                     =&gt; ["Apple Park", "1 Apple Park Way", "Cupertino, CA  95014", "United States"]</span>
+</span><span data-line="4"><span class="c1"># place.structuredAddress.administrativeArea      =&gt; "California"</span>
+</span><span data-line="5"><span class="c1"># place.structuredAddress.administrativeAreaCode  =&gt; "CA"</span>
 </span><span data-line="6"><span class="c1"># place.structuredAddress.subAdministrativeArea   =&gt; None</span>
-</span><span data-line="7"><span class="c1"># place.structuredAddress.locality                =&gt; &quot;Cupertino&quot;</span>
+</span><span data-line="7"><span class="c1"># place.structuredAddress.locality                =&gt; "Cupertino"</span>
 </span><span data-line="8"><span class="c1"># place.structuredAddress.subLocality             =&gt; None</span>
-</span><span data-line="9"><span class="c1"># place.structuredAddress.fullThoroughfare        =&gt; &quot;1 Apple Park Way&quot;</span>
-</span><span data-line="10"><span class="c1"># place.structuredAddress.thoroughfare            =&gt; &quot;Apple Park Way&quot;</span>
-</span><span data-line="11"><span class="c1"># place.structuredAddress.subThoroughfare         =&gt; &quot;1&quot;</span>
-</span><span data-line="12"><span class="c1"># place.structuredAddress.postCode                =&gt; &quot;95014&quot;</span>
-</span><span data-line="13"><span class="c1"># place.structuredAddress.areasOfInterest         =&gt; [&quot;Apple Park&quot;]</span>
+</span><span data-line="9"><span class="c1"># place.structuredAddress.fullThoroughfare        =&gt; "1 Apple Park Way"</span>
+</span><span data-line="10"><span class="c1"># place.structuredAddress.thoroughfare            =&gt; "Apple Park Way"</span>
+</span><span data-line="11"><span class="c1"># place.structuredAddress.subThoroughfare         =&gt; "1"</span>
+</span><span data-line="12"><span class="c1"># place.structuredAddress.postCode                =&gt; "95014"</span>
+</span><span data-line="13"><span class="c1"># place.structuredAddress.areasOfInterest         =&gt; ["Apple Park"]</span>
 </span><span data-line="14"><span class="c1"># place.structuredAddress.dependentLocalities     =&gt; None</span>
 </span></pre></div>
 </div>
 <p>Times Square, NYC (<code class="docutils literal notranslate"><span class="pre">40.7589,</span> <span class="pre">-73.9851</span></code>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">place</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">reverse_geocode</span><span class="p">(</span><span class="n">lat</span><span class="o">=</span><span class="mf">40.7589</span><span class="p">,</span> <span class="n">lng</span><span class="o">=-</span><span class="mf">73.9851</span><span class="p">)</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span data-line="2"><span class="c1"># place.name                                      =&gt; &quot;Times Square&quot;</span>
-</span><span data-line="3"><span class="c1"># place.formattedAddressLines                     =&gt; [&quot;Times Square&quot;, &quot;1552–1568 Broadway&quot;, &quot;New York, NY  10036&quot;, &quot;United States&quot;]</span>
-</span><span data-line="4"><span class="c1"># place.structuredAddress.administrativeArea      =&gt; &quot;New York&quot;</span>
-</span><span data-line="5"><span class="c1"># place.structuredAddress.administrativeAreaCode  =&gt; &quot;NY&quot;</span>
+</span><span data-line="2"><span class="c1"># place.name                                      =&gt; "Times Square"</span>
+</span><span data-line="3"><span class="c1"># place.formattedAddressLines                     =&gt; ["Times Square", "1552–1568 Broadway", "New York, NY  10036", "United States"]</span>
+</span><span data-line="4"><span class="c1"># place.structuredAddress.administrativeArea      =&gt; "New York"</span>
+</span><span data-line="5"><span class="c1"># place.structuredAddress.administrativeAreaCode  =&gt; "NY"</span>
 </span><span data-line="6"><span class="c1"># place.structuredAddress.subAdministrativeArea   =&gt; None</span>
-</span><span data-line="7"><span class="c1"># place.structuredAddress.locality                =&gt; &quot;New York&quot;</span>
-</span><span data-line="8"><span class="c1"># place.structuredAddress.subLocality             =&gt; &quot;Manhattan&quot;</span>
-</span><span data-line="9"><span class="c1"># place.structuredAddress.fullThoroughfare        =&gt; &quot;1552–1568 Broadway&quot;</span>
-</span><span data-line="10"><span class="c1"># place.structuredAddress.thoroughfare            =&gt; &quot;Broadway&quot;</span>
-</span><span data-line="11"><span class="c1"># place.structuredAddress.subThoroughfare         =&gt; &quot;1552–1568&quot;</span>
-</span><span data-line="12"><span class="c1"># place.structuredAddress.postCode                =&gt; &quot;10036&quot;</span>
-</span><span data-line="13"><span class="c1"># place.structuredAddress.areasOfInterest         =&gt; [&quot;Times Square&quot;, &quot;Manhattan&quot;]</span>
-</span><span data-line="14"><span class="c1"># place.structuredAddress.dependentLocalities     =&gt; [&quot;Broadway&quot;, &quot;Times Square&quot;, &quot;Theater District&quot;, &quot;Midtown Manhattan&quot;, &quot;Midtown&quot;, &quot;North Hudson&quot;]</span>
+</span><span data-line="7"><span class="c1"># place.structuredAddress.locality                =&gt; "New York"</span>
+</span><span data-line="8"><span class="c1"># place.structuredAddress.subLocality             =&gt; "Manhattan"</span>
+</span><span data-line="9"><span class="c1"># place.structuredAddress.fullThoroughfare        =&gt; "1552–1568 Broadway"</span>
+</span><span data-line="10"><span class="c1"># place.structuredAddress.thoroughfare            =&gt; "Broadway"</span>
+</span><span data-line="11"><span class="c1"># place.structuredAddress.subThoroughfare         =&gt; "1552–1568"</span>
+</span><span data-line="12"><span class="c1"># place.structuredAddress.postCode                =&gt; "10036"</span>
+</span><span data-line="13"><span class="c1"># place.structuredAddress.areasOfInterest         =&gt; ["Times Square", "Manhattan"]</span>
+</span><span data-line="14"><span class="c1"># place.structuredAddress.dependentLocalities     =&gt; ["Broadway", "Times Square", "Theater District", "Midtown Manhattan", "Midtown", "North Hudson"]</span>
 </span></pre></div>
 </div>
 <p>Beverly Hills, CA (<code class="docutils literal notranslate"><span class="pre">34.1025226,</span> <span class="pre">-118.4167959</span></code>) — note <code class="docutils literal notranslate"><span class="pre">locality</span></code> vs formatted address mismatch:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">place</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">reverse_geocode</span><span class="p">(</span><span class="n">lat</span><span class="o">=</span><span class="mf">34.1025226</span><span class="p">,</span> <span class="n">lng</span><span class="o">=-</span><span class="mf">118.4167959</span><span class="p">)</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span data-line="2"><span class="c1"># place.name                                      =&gt; &quot;1731 N Franklin Canyon Dr&quot;</span>
-</span><span data-line="3"><span class="c1"># place.formattedAddressLines                     =&gt; [&quot;1731 N Franklin Canyon Dr&quot;, &quot;Beverly Hills, CA  90210&quot;, &quot;United States&quot;]</span>
-</span><span data-line="4"><span class="c1"># place.structuredAddress.administrativeArea      =&gt; &quot;California&quot;</span>
-</span><span data-line="5"><span class="c1"># place.structuredAddress.administrativeAreaCode  =&gt; &quot;CA&quot;</span>
+</span><span data-line="2"><span class="c1"># place.name                                      =&gt; "1731 N Franklin Canyon Dr"</span>
+</span><span data-line="3"><span class="c1"># place.formattedAddressLines                     =&gt; ["1731 N Franklin Canyon Dr", "Beverly Hills, CA  90210", "United States"]</span>
+</span><span data-line="4"><span class="c1"># place.structuredAddress.administrativeArea      =&gt; "California"</span>
+</span><span data-line="5"><span class="c1"># place.structuredAddress.administrativeAreaCode  =&gt; "CA"</span>
 </span><span data-line="6"><span class="c1"># place.structuredAddress.subAdministrativeArea   =&gt; None</span>
-</span><span data-line="7"><span class="c1"># place.structuredAddress.locality                =&gt; &quot;Los Angeles&quot;   # NOT &quot;Beverly Hills&quot;</span>
-</span><span data-line="8"><span class="c1"># place.structuredAddress.subLocality             =&gt; &quot;Beverly Crest&quot;</span>
-</span><span data-line="9"><span class="c1"># place.structuredAddress.fullThoroughfare        =&gt; &quot;1731 N Franklin Canyon Dr&quot;</span>
-</span><span data-line="10"><span class="c1"># place.structuredAddress.thoroughfare            =&gt; &quot;N Franklin Canyon Dr&quot;</span>
-</span><span data-line="11"><span class="c1"># place.structuredAddress.subThoroughfare         =&gt; &quot;1731&quot;</span>
-</span><span data-line="12"><span class="c1"># place.structuredAddress.postCode                =&gt; &quot;90210&quot;</span>
+</span><span data-line="7"><span class="c1"># place.structuredAddress.locality                =&gt; "Los Angeles"   # NOT "Beverly Hills"</span>
+</span><span data-line="8"><span class="c1"># place.structuredAddress.subLocality             =&gt; "Beverly Crest"</span>
+</span><span data-line="9"><span class="c1"># place.structuredAddress.fullThoroughfare        =&gt; "1731 N Franklin Canyon Dr"</span>
+</span><span data-line="10"><span class="c1"># place.structuredAddress.thoroughfare            =&gt; "N Franklin Canyon Dr"</span>
+</span><span data-line="11"><span class="c1"># place.structuredAddress.subThoroughfare         =&gt; "1731"</span>
+</span><span data-line="12"><span class="c1"># place.structuredAddress.postCode                =&gt; "90210"</span>
 </span><span data-line="13"><span class="c1"># place.structuredAddress.areasOfInterest         =&gt; None</span>
-</span><span data-line="14"><span class="c1"># place.structuredAddress.dependentLocalities     =&gt; [&quot;Beverly Crest&quot;]</span>
+</span><span data-line="14"><span class="c1"># place.structuredAddress.dependentLocalities     =&gt; ["Beverly Crest"]</span>
 </span></pre></div>
 </div>
 </section>

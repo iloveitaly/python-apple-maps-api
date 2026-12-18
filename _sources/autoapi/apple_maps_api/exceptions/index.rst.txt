@@ -35,7 +35,7 @@ Module Contents
    Raised when authentication fails (e.g., invalid JWT, expired token).
 
 
-.. py:exception:: AppleMapsRequestError(message, status_code=None, response=None)
+.. py:exception:: AppleMapsRequestError(message: str, status_code: int | None = None, response: object = None)
 
    Bases: :py:obj:`AppleMapsError`
 
@@ -53,7 +53,7 @@ Module Contents
 
 
 
-.. py:exception:: AppleMapsRateLimitError(message, status_code=None, response=None)
+.. py:exception:: AppleMapsRateLimitError(message: str, status_code: int | None = None, response: object = None)
 
    Bases: :py:obj:`AppleMapsRequestError`
 
@@ -61,7 +61,7 @@ Module Contents
    Raised when the API returns a 429 Too Many Requests error.
 
 
-.. py:exception:: AppleMapsServerError(message, status_code=None, response=None)
+.. py:exception:: AppleMapsServerError(message: str, status_code: int | None = None, response: object = None)
 
    Bases: :py:obj:`AppleMapsError`
 

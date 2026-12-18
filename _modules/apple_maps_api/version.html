@@ -120,7 +120,7 @@ data-aria-dark="Switch to auto color mode">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
           <h1>Source code for apple_maps_api.version</h1><div class="highlight"><pre>
-<span></span><span data-line="1"><span class="sd">&quot;&quot;&quot;Version handling for apple-maps-api.&quot;&quot;&quot;</span>
+<span></span><span data-line="1"><span class="sd">"""Version handling for apple-maps-api."""</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.metadata</span>
 </span><span data-line="4"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -129,33 +129,33 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="is_local_source_checkout">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/version/index.html#apple_maps_api.version.is_local_source_checkout">[docs]</a>
 </span><span data-line="7"><span class="k">def</span><span class="w"> </span><span class="nf">is_local_source_checkout</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span data-line="8"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the code is running from a local source checkout.&quot;&quot;&quot;</span>
+</span><span data-line="8"><span class="w">    </span><span class="sd">"""Check if the code is running from a local source checkout."""</span>
 </span><span data-line="9">    <span class="n">package_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
-</span><span data-line="10">    <span class="c1"># Since this is a flat layout (module-root = &quot;&quot;), repo root is the parent of the package dir</span>
+</span><span data-line="10">    <span class="c1"># Since this is a flat layout (module-root = ""), repo root is the parent of the package dir</span>
 </span><span data-line="11">    <span class="n">repo_root</span> <span class="o">=</span> <span class="n">package_dir</span><span class="o">.</span><span class="n">parent</span>
 </span><span data-line="12">
-</span><span data-line="13">    <span class="k">return</span> <span class="p">(</span><span class="n">repo_root</span> <span class="o">/</span> <span class="s2">&quot;.git&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span><span class="n">repo_root</span> <span class="o">/</span> <span class="s2">&quot;pyproject.toml&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span></div>
+</span><span data-line="13">    <span class="k">return</span> <span class="p">(</span><span class="n">repo_root</span> <span class="o">/</span> <span class="s2">".git"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span><span class="n">repo_root</span> <span class="o">/</span> <span class="s2">"pyproject.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span></div>
 
 </span><span data-line="14">
 </span><span data-line="15">
 <div class="viewcode-block" id="get_version">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/version/index.html#apple_maps_api.version.get_version">[docs]</a>
 </span><span data-line="16"><span class="k">def</span><span class="w"> </span><span class="nf">get_version</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="17"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the version string, appending .dev if running from source.&quot;&quot;&quot;</span>
+</span><span data-line="17"><span class="w">    </span><span class="sd">"""Get the version string, appending .dev if running from source."""</span>
 </span><span data-line="18">    <span class="k">try</span><span class="p">:</span>
 </span><span data-line="19">        <span class="c1"># Try to get the version of the installed package</span>
-</span><span data-line="20">        <span class="n">version</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="s2">&quot;apple-maps-api&quot;</span><span class="p">)</span>
+</span><span data-line="20">        <span class="n">version</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">version</span><span class="p">(</span><span class="s2">"apple-maps-api"</span><span class="p">)</span>
 </span><span data-line="21">    <span class="k">except</span> <span class="n">importlib</span><span class="o">.</span><span class="n">metadata</span><span class="o">.</span><span class="n">PackageNotFoundError</span><span class="p">:</span>
 </span><span data-line="22">        <span class="c1"># Fallback for local development if not installed</span>
-</span><span data-line="23">        <span class="n">version</span> <span class="o">=</span> <span class="s2">&quot;0.1.0&quot;</span>
+</span><span data-line="23">        <span class="n">version</span> <span class="o">=</span> <span class="s2">"0.1.0"</span>
 </span><span data-line="24">
 </span><span data-line="25">    <span class="k">if</span> <span class="ow">not</span> <span class="n">is_local_source_checkout</span><span class="p">():</span>
 </span><span data-line="26">        <span class="k">return</span> <span class="n">version</span>
 </span><span data-line="27">
-</span><span data-line="28">    <span class="k">if</span> <span class="n">version</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;.dev&quot;</span><span class="p">):</span>
+</span><span data-line="28">    <span class="k">if</span> <span class="n">version</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".dev"</span><span class="p">):</span>
 </span><span data-line="29">        <span class="k">return</span> <span class="n">version</span>
 </span><span data-line="30">
-</span><span data-line="31">    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2">.dev&quot;</span></div>
+</span><span data-line="31">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s2">.dev"</span></div>
 
 </span><span data-line="32">
 </span><span data-line="33">

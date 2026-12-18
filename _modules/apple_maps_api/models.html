@@ -120,13 +120,13 @@ data-aria-dark="Switch to auto color mode">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
           <h1>Source code for apple_maps_api.models</h1><div class="highlight"><pre>
-<span></span><span data-line="1"><span class="sd">&quot;&quot;&quot;Pydantic models for Apple Maps Server API responses.</span>
+<span></span><span data-line="1"><span class="sd">"""Pydantic models for Apple Maps Server API responses.</span>
 </span><span data-line="2">
-</span><span data-line="3"><span class="sd">Model names and field names match Apple&#39;s official API documentation exactly.</span>
+</span><span data-line="3"><span class="sd">Model names and field names match Apple's official API documentation exactly.</span>
 </span><span data-line="4"><span class="sd">Docstrings explain what each field represents in familiar terms.</span>
 </span><span data-line="5">
 </span><span data-line="6"><span class="sd">See: https://developer.apple.com/documentation/applemapsserverapi</span>
-</span><span data-line="7"><span class="sd">&quot;&quot;&quot;</span>
+</span><span data-line="7"><span class="sd">"""</span>
 </span><span data-line="8">
 </span><span data-line="9"><span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrEnum</span>
 </span><span data-line="10">
@@ -138,27 +138,27 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="14"><span class="k">class</span><span class="w"> </span><span class="nc">AddressCategory</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
 <div class="viewcode-block" id="AddressCategory.Country">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AddressCategory.Country">[docs]</a>
-</span><span data-line="15">    <span class="n">Country</span> <span class="o">=</span> <span class="s2">&quot;Country&quot;</span></div>
+</span><span data-line="15">    <span class="n">Country</span> <span class="o">=</span> <span class="s2">"Country"</span></div>
 
 <div class="viewcode-block" id="AddressCategory.AdministrativeArea">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AddressCategory.AdministrativeArea">[docs]</a>
-</span><span data-line="16">    <span class="n">AdministrativeArea</span> <span class="o">=</span> <span class="s2">&quot;AdministrativeArea&quot;</span></div>
+</span><span data-line="16">    <span class="n">AdministrativeArea</span> <span class="o">=</span> <span class="s2">"AdministrativeArea"</span></div>
 
 <div class="viewcode-block" id="AddressCategory.SubAdministrativeArea">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AddressCategory.SubAdministrativeArea">[docs]</a>
-</span><span data-line="17">    <span class="n">SubAdministrativeArea</span> <span class="o">=</span> <span class="s2">&quot;SubAdministrativeArea&quot;</span></div>
+</span><span data-line="17">    <span class="n">SubAdministrativeArea</span> <span class="o">=</span> <span class="s2">"SubAdministrativeArea"</span></div>
 
 <div class="viewcode-block" id="AddressCategory.Locality">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AddressCategory.Locality">[docs]</a>
-</span><span data-line="18">    <span class="n">Locality</span> <span class="o">=</span> <span class="s2">&quot;Locality&quot;</span></div>
+</span><span data-line="18">    <span class="n">Locality</span> <span class="o">=</span> <span class="s2">"Locality"</span></div>
 
 <div class="viewcode-block" id="AddressCategory.SubLocality">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AddressCategory.SubLocality">[docs]</a>
-</span><span data-line="19">    <span class="n">SubLocality</span> <span class="o">=</span> <span class="s2">&quot;SubLocality&quot;</span></div>
+</span><span data-line="19">    <span class="n">SubLocality</span> <span class="o">=</span> <span class="s2">"SubLocality"</span></div>
 
 <div class="viewcode-block" id="AddressCategory.PostalCode">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AddressCategory.PostalCode">[docs]</a>
-</span><span data-line="20">    <span class="n">PostalCode</span> <span class="o">=</span> <span class="s2">&quot;PostalCode&quot;</span></div>
+</span><span data-line="20">    <span class="n">PostalCode</span> <span class="o">=</span> <span class="s2">"PostalCode"</span></div>
 </div>
 
 </span><span data-line="21">
@@ -168,311 +168,311 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="23"><span class="k">class</span><span class="w"> </span><span class="nc">PoiCategory</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
 <div class="viewcode-block" id="PoiCategory.Airport">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Airport">[docs]</a>
-</span><span data-line="24">    <span class="n">Airport</span> <span class="o">=</span> <span class="s2">&quot;Airport&quot;</span></div>
+</span><span data-line="24">    <span class="n">Airport</span> <span class="o">=</span> <span class="s2">"Airport"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.AirportGate">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.AirportGate">[docs]</a>
-</span><span data-line="25">    <span class="n">AirportGate</span> <span class="o">=</span> <span class="s2">&quot;AirportGate&quot;</span></div>
+</span><span data-line="25">    <span class="n">AirportGate</span> <span class="o">=</span> <span class="s2">"AirportGate"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.AirportTerminal">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.AirportTerminal">[docs]</a>
-</span><span data-line="26">    <span class="n">AirportTerminal</span> <span class="o">=</span> <span class="s2">&quot;AirportTerminal&quot;</span></div>
+</span><span data-line="26">    <span class="n">AirportTerminal</span> <span class="o">=</span> <span class="s2">"AirportTerminal"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.AmusementPark">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.AmusementPark">[docs]</a>
-</span><span data-line="27">    <span class="n">AmusementPark</span> <span class="o">=</span> <span class="s2">&quot;AmusementPark&quot;</span></div>
+</span><span data-line="27">    <span class="n">AmusementPark</span> <span class="o">=</span> <span class="s2">"AmusementPark"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.AnimalService">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.AnimalService">[docs]</a>
-</span><span data-line="28">    <span class="n">AnimalService</span> <span class="o">=</span> <span class="s2">&quot;AnimalService&quot;</span></div>
+</span><span data-line="28">    <span class="n">AnimalService</span> <span class="o">=</span> <span class="s2">"AnimalService"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Aquarium">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Aquarium">[docs]</a>
-</span><span data-line="29">    <span class="n">Aquarium</span> <span class="o">=</span> <span class="s2">&quot;Aquarium&quot;</span></div>
+</span><span data-line="29">    <span class="n">Aquarium</span> <span class="o">=</span> <span class="s2">"Aquarium"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.ATM">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.ATM">[docs]</a>
-</span><span data-line="30">    <span class="n">ATM</span> <span class="o">=</span> <span class="s2">&quot;ATM&quot;</span></div>
+</span><span data-line="30">    <span class="n">ATM</span> <span class="o">=</span> <span class="s2">"ATM"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.AutomotiveRepair">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.AutomotiveRepair">[docs]</a>
-</span><span data-line="31">    <span class="n">AutomotiveRepair</span> <span class="o">=</span> <span class="s2">&quot;AutomotiveRepair&quot;</span></div>
+</span><span data-line="31">    <span class="n">AutomotiveRepair</span> <span class="o">=</span> <span class="s2">"AutomotiveRepair"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Bakery">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Bakery">[docs]</a>
-</span><span data-line="32">    <span class="n">Bakery</span> <span class="o">=</span> <span class="s2">&quot;Bakery&quot;</span></div>
+</span><span data-line="32">    <span class="n">Bakery</span> <span class="o">=</span> <span class="s2">"Bakery"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Bank">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Bank">[docs]</a>
-</span><span data-line="33">    <span class="n">Bank</span> <span class="o">=</span> <span class="s2">&quot;Bank&quot;</span></div>
+</span><span data-line="33">    <span class="n">Bank</span> <span class="o">=</span> <span class="s2">"Bank"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Baseball">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Baseball">[docs]</a>
-</span><span data-line="34">    <span class="n">Baseball</span> <span class="o">=</span> <span class="s2">&quot;Baseball&quot;</span></div>
+</span><span data-line="34">    <span class="n">Baseball</span> <span class="o">=</span> <span class="s2">"Baseball"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Basketball">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Basketball">[docs]</a>
-</span><span data-line="35">    <span class="n">Basketball</span> <span class="o">=</span> <span class="s2">&quot;Basketball&quot;</span></div>
+</span><span data-line="35">    <span class="n">Basketball</span> <span class="o">=</span> <span class="s2">"Basketball"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Beach">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Beach">[docs]</a>
-</span><span data-line="36">    <span class="n">Beach</span> <span class="o">=</span> <span class="s2">&quot;Beach&quot;</span></div>
+</span><span data-line="36">    <span class="n">Beach</span> <span class="o">=</span> <span class="s2">"Beach"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Beauty">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Beauty">[docs]</a>
-</span><span data-line="37">    <span class="n">Beauty</span> <span class="o">=</span> <span class="s2">&quot;Beauty&quot;</span></div>
+</span><span data-line="37">    <span class="n">Beauty</span> <span class="o">=</span> <span class="s2">"Beauty"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Bowling">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Bowling">[docs]</a>
-</span><span data-line="38">    <span class="n">Bowling</span> <span class="o">=</span> <span class="s2">&quot;Bowling&quot;</span></div>
+</span><span data-line="38">    <span class="n">Bowling</span> <span class="o">=</span> <span class="s2">"Bowling"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Brewery">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Brewery">[docs]</a>
-</span><span data-line="39">    <span class="n">Brewery</span> <span class="o">=</span> <span class="s2">&quot;Brewery&quot;</span></div>
+</span><span data-line="39">    <span class="n">Brewery</span> <span class="o">=</span> <span class="s2">"Brewery"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Cafe">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Cafe">[docs]</a>
-</span><span data-line="40">    <span class="n">Cafe</span> <span class="o">=</span> <span class="s2">&quot;Cafe&quot;</span></div>
+</span><span data-line="40">    <span class="n">Cafe</span> <span class="o">=</span> <span class="s2">"Cafe"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Campground">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Campground">[docs]</a>
-</span><span data-line="41">    <span class="n">Campground</span> <span class="o">=</span> <span class="s2">&quot;Campground&quot;</span></div>
+</span><span data-line="41">    <span class="n">Campground</span> <span class="o">=</span> <span class="s2">"Campground"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.CarRental">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.CarRental">[docs]</a>
-</span><span data-line="42">    <span class="n">CarRental</span> <span class="o">=</span> <span class="s2">&quot;CarRental&quot;</span></div>
+</span><span data-line="42">    <span class="n">CarRental</span> <span class="o">=</span> <span class="s2">"CarRental"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Castle">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Castle">[docs]</a>
-</span><span data-line="43">    <span class="n">Castle</span> <span class="o">=</span> <span class="s2">&quot;Castle&quot;</span></div>
+</span><span data-line="43">    <span class="n">Castle</span> <span class="o">=</span> <span class="s2">"Castle"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.ConventionCenter">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.ConventionCenter">[docs]</a>
-</span><span data-line="44">    <span class="n">ConventionCenter</span> <span class="o">=</span> <span class="s2">&quot;ConventionCenter&quot;</span></div>
+</span><span data-line="44">    <span class="n">ConventionCenter</span> <span class="o">=</span> <span class="s2">"ConventionCenter"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Distillery">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Distillery">[docs]</a>
-</span><span data-line="45">    <span class="n">Distillery</span> <span class="o">=</span> <span class="s2">&quot;Distillery&quot;</span></div>
+</span><span data-line="45">    <span class="n">Distillery</span> <span class="o">=</span> <span class="s2">"Distillery"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.EVCharger">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.EVCharger">[docs]</a>
-</span><span data-line="46">    <span class="n">EVCharger</span> <span class="o">=</span> <span class="s2">&quot;EVCharger&quot;</span></div>
+</span><span data-line="46">    <span class="n">EVCharger</span> <span class="o">=</span> <span class="s2">"EVCharger"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Fairground">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Fairground">[docs]</a>
-</span><span data-line="47">    <span class="n">Fairground</span> <span class="o">=</span> <span class="s2">&quot;Fairground&quot;</span></div>
+</span><span data-line="47">    <span class="n">Fairground</span> <span class="o">=</span> <span class="s2">"Fairground"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.FireStation">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.FireStation">[docs]</a>
-</span><span data-line="48">    <span class="n">FireStation</span> <span class="o">=</span> <span class="s2">&quot;FireStation&quot;</span></div>
+</span><span data-line="48">    <span class="n">FireStation</span> <span class="o">=</span> <span class="s2">"FireStation"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Fishing">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Fishing">[docs]</a>
-</span><span data-line="49">    <span class="n">Fishing</span> <span class="o">=</span> <span class="s2">&quot;Fishing&quot;</span></div>
+</span><span data-line="49">    <span class="n">Fishing</span> <span class="o">=</span> <span class="s2">"Fishing"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.FitnessCenter">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.FitnessCenter">[docs]</a>
-</span><span data-line="50">    <span class="n">FitnessCenter</span> <span class="o">=</span> <span class="s2">&quot;FitnessCenter&quot;</span></div>
+</span><span data-line="50">    <span class="n">FitnessCenter</span> <span class="o">=</span> <span class="s2">"FitnessCenter"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.FoodMarket">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.FoodMarket">[docs]</a>
-</span><span data-line="51">    <span class="n">FoodMarket</span> <span class="o">=</span> <span class="s2">&quot;FoodMarket&quot;</span></div>
+</span><span data-line="51">    <span class="n">FoodMarket</span> <span class="o">=</span> <span class="s2">"FoodMarket"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Fortress">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Fortress">[docs]</a>
-</span><span data-line="52">    <span class="n">Fortress</span> <span class="o">=</span> <span class="s2">&quot;Fortress&quot;</span></div>
+</span><span data-line="52">    <span class="n">Fortress</span> <span class="o">=</span> <span class="s2">"Fortress"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.GasStation">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.GasStation">[docs]</a>
-</span><span data-line="53">    <span class="n">GasStation</span> <span class="o">=</span> <span class="s2">&quot;GasStation&quot;</span></div>
+</span><span data-line="53">    <span class="n">GasStation</span> <span class="o">=</span> <span class="s2">"GasStation"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.GoKart">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.GoKart">[docs]</a>
-</span><span data-line="54">    <span class="n">GoKart</span> <span class="o">=</span> <span class="s2">&quot;GoKart&quot;</span></div>
+</span><span data-line="54">    <span class="n">GoKart</span> <span class="o">=</span> <span class="s2">"GoKart"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Golf">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Golf">[docs]</a>
-</span><span data-line="55">    <span class="n">Golf</span> <span class="o">=</span> <span class="s2">&quot;Golf&quot;</span></div>
+</span><span data-line="55">    <span class="n">Golf</span> <span class="o">=</span> <span class="s2">"Golf"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Hiking">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Hiking">[docs]</a>
-</span><span data-line="56">    <span class="n">Hiking</span> <span class="o">=</span> <span class="s2">&quot;Hiking&quot;</span></div>
+</span><span data-line="56">    <span class="n">Hiking</span> <span class="o">=</span> <span class="s2">"Hiking"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Hospital">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Hospital">[docs]</a>
-</span><span data-line="57">    <span class="n">Hospital</span> <span class="o">=</span> <span class="s2">&quot;Hospital&quot;</span></div>
+</span><span data-line="57">    <span class="n">Hospital</span> <span class="o">=</span> <span class="s2">"Hospital"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Hotel">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Hotel">[docs]</a>
-</span><span data-line="58">    <span class="n">Hotel</span> <span class="o">=</span> <span class="s2">&quot;Hotel&quot;</span></div>
+</span><span data-line="58">    <span class="n">Hotel</span> <span class="o">=</span> <span class="s2">"Hotel"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Kayaking">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Kayaking">[docs]</a>
-</span><span data-line="59">    <span class="n">Kayaking</span> <span class="o">=</span> <span class="s2">&quot;Kayaking&quot;</span></div>
+</span><span data-line="59">    <span class="n">Kayaking</span> <span class="o">=</span> <span class="s2">"Kayaking"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Landmark">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Landmark">[docs]</a>
-</span><span data-line="60">    <span class="n">Landmark</span> <span class="o">=</span> <span class="s2">&quot;Landmark&quot;</span></div>
+</span><span data-line="60">    <span class="n">Landmark</span> <span class="o">=</span> <span class="s2">"Landmark"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Laundry">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Laundry">[docs]</a>
-</span><span data-line="61">    <span class="n">Laundry</span> <span class="o">=</span> <span class="s2">&quot;Laundry&quot;</span></div>
+</span><span data-line="61">    <span class="n">Laundry</span> <span class="o">=</span> <span class="s2">"Laundry"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Library">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Library">[docs]</a>
-</span><span data-line="62">    <span class="n">Library</span> <span class="o">=</span> <span class="s2">&quot;Library&quot;</span></div>
+</span><span data-line="62">    <span class="n">Library</span> <span class="o">=</span> <span class="s2">"Library"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Mailbox">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Mailbox">[docs]</a>
-</span><span data-line="63">    <span class="n">Mailbox</span> <span class="o">=</span> <span class="s2">&quot;Mailbox&quot;</span></div>
+</span><span data-line="63">    <span class="n">Mailbox</span> <span class="o">=</span> <span class="s2">"Mailbox"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Marina">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Marina">[docs]</a>
-</span><span data-line="64">    <span class="n">Marina</span> <span class="o">=</span> <span class="s2">&quot;Marina&quot;</span></div>
+</span><span data-line="64">    <span class="n">Marina</span> <span class="o">=</span> <span class="s2">"Marina"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.MiniGolf">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.MiniGolf">[docs]</a>
-</span><span data-line="65">    <span class="n">MiniGolf</span> <span class="o">=</span> <span class="s2">&quot;MiniGolf&quot;</span></div>
+</span><span data-line="65">    <span class="n">MiniGolf</span> <span class="o">=</span> <span class="s2">"MiniGolf"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.MovieTheater">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.MovieTheater">[docs]</a>
-</span><span data-line="66">    <span class="n">MovieTheater</span> <span class="o">=</span> <span class="s2">&quot;MovieTheater&quot;</span></div>
+</span><span data-line="66">    <span class="n">MovieTheater</span> <span class="o">=</span> <span class="s2">"MovieTheater"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Museum">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Museum">[docs]</a>
-</span><span data-line="67">    <span class="n">Museum</span> <span class="o">=</span> <span class="s2">&quot;Museum&quot;</span></div>
+</span><span data-line="67">    <span class="n">Museum</span> <span class="o">=</span> <span class="s2">"Museum"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.MusicVenue">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.MusicVenue">[docs]</a>
-</span><span data-line="68">    <span class="n">MusicVenue</span> <span class="o">=</span> <span class="s2">&quot;MusicVenue&quot;</span></div>
+</span><span data-line="68">    <span class="n">MusicVenue</span> <span class="o">=</span> <span class="s2">"MusicVenue"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.NationalMonument">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.NationalMonument">[docs]</a>
-</span><span data-line="69">    <span class="n">NationalMonument</span> <span class="o">=</span> <span class="s2">&quot;NationalMonument&quot;</span></div>
+</span><span data-line="69">    <span class="n">NationalMonument</span> <span class="o">=</span> <span class="s2">"NationalMonument"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.NationalPark">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.NationalPark">[docs]</a>
-</span><span data-line="70">    <span class="n">NationalPark</span> <span class="o">=</span> <span class="s2">&quot;NationalPark&quot;</span></div>
+</span><span data-line="70">    <span class="n">NationalPark</span> <span class="o">=</span> <span class="s2">"NationalPark"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Nightlife">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Nightlife">[docs]</a>
-</span><span data-line="71">    <span class="n">Nightlife</span> <span class="o">=</span> <span class="s2">&quot;Nightlife&quot;</span></div>
+</span><span data-line="71">    <span class="n">Nightlife</span> <span class="o">=</span> <span class="s2">"Nightlife"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Park">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Park">[docs]</a>
-</span><span data-line="72">    <span class="n">Park</span> <span class="o">=</span> <span class="s2">&quot;Park&quot;</span></div>
+</span><span data-line="72">    <span class="n">Park</span> <span class="o">=</span> <span class="s2">"Park"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Parking">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Parking">[docs]</a>
-</span><span data-line="73">    <span class="n">Parking</span> <span class="o">=</span> <span class="s2">&quot;Parking&quot;</span></div>
+</span><span data-line="73">    <span class="n">Parking</span> <span class="o">=</span> <span class="s2">"Parking"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Pharmacy">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Pharmacy">[docs]</a>
-</span><span data-line="74">    <span class="n">Pharmacy</span> <span class="o">=</span> <span class="s2">&quot;Pharmacy&quot;</span></div>
+</span><span data-line="74">    <span class="n">Pharmacy</span> <span class="o">=</span> <span class="s2">"Pharmacy"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Planetarium">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Planetarium">[docs]</a>
-</span><span data-line="75">    <span class="n">Planetarium</span> <span class="o">=</span> <span class="s2">&quot;Planetarium&quot;</span></div>
+</span><span data-line="75">    <span class="n">Planetarium</span> <span class="o">=</span> <span class="s2">"Planetarium"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Playground">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Playground">[docs]</a>
-</span><span data-line="76">    <span class="n">Playground</span> <span class="o">=</span> <span class="s2">&quot;Playground&quot;</span></div>
+</span><span data-line="76">    <span class="n">Playground</span> <span class="o">=</span> <span class="s2">"Playground"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Police">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Police">[docs]</a>
-</span><span data-line="77">    <span class="n">Police</span> <span class="o">=</span> <span class="s2">&quot;Police&quot;</span></div>
+</span><span data-line="77">    <span class="n">Police</span> <span class="o">=</span> <span class="s2">"Police"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.PostOffice">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.PostOffice">[docs]</a>
-</span><span data-line="78">    <span class="n">PostOffice</span> <span class="o">=</span> <span class="s2">&quot;PostOffice&quot;</span></div>
+</span><span data-line="78">    <span class="n">PostOffice</span> <span class="o">=</span> <span class="s2">"PostOffice"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.PublicTransport">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.PublicTransport">[docs]</a>
-</span><span data-line="79">    <span class="n">PublicTransport</span> <span class="o">=</span> <span class="s2">&quot;PublicTransport&quot;</span></div>
+</span><span data-line="79">    <span class="n">PublicTransport</span> <span class="o">=</span> <span class="s2">"PublicTransport"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.ReligiousSite">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.ReligiousSite">[docs]</a>
-</span><span data-line="80">    <span class="n">ReligiousSite</span> <span class="o">=</span> <span class="s2">&quot;ReligiousSite&quot;</span></div>
+</span><span data-line="80">    <span class="n">ReligiousSite</span> <span class="o">=</span> <span class="s2">"ReligiousSite"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Restaurant">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Restaurant">[docs]</a>
-</span><span data-line="81">    <span class="n">Restaurant</span> <span class="o">=</span> <span class="s2">&quot;Restaurant&quot;</span></div>
+</span><span data-line="81">    <span class="n">Restaurant</span> <span class="o">=</span> <span class="s2">"Restaurant"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Restroom">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Restroom">[docs]</a>
-</span><span data-line="82">    <span class="n">Restroom</span> <span class="o">=</span> <span class="s2">&quot;Restroom&quot;</span></div>
+</span><span data-line="82">    <span class="n">Restroom</span> <span class="o">=</span> <span class="s2">"Restroom"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.RockClimbing">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.RockClimbing">[docs]</a>
-</span><span data-line="83">    <span class="n">RockClimbing</span> <span class="o">=</span> <span class="s2">&quot;RockClimbing&quot;</span></div>
+</span><span data-line="83">    <span class="n">RockClimbing</span> <span class="o">=</span> <span class="s2">"RockClimbing"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.RVPark">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.RVPark">[docs]</a>
-</span><span data-line="84">    <span class="n">RVPark</span> <span class="o">=</span> <span class="s2">&quot;RVPark&quot;</span></div>
+</span><span data-line="84">    <span class="n">RVPark</span> <span class="o">=</span> <span class="s2">"RVPark"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.School">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.School">[docs]</a>
-</span><span data-line="85">    <span class="n">School</span> <span class="o">=</span> <span class="s2">&quot;School&quot;</span></div>
+</span><span data-line="85">    <span class="n">School</span> <span class="o">=</span> <span class="s2">"School"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.SkatePark">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.SkatePark">[docs]</a>
-</span><span data-line="86">    <span class="n">SkatePark</span> <span class="o">=</span> <span class="s2">&quot;SkatePark&quot;</span></div>
+</span><span data-line="86">    <span class="n">SkatePark</span> <span class="o">=</span> <span class="s2">"SkatePark"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Skating">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Skating">[docs]</a>
-</span><span data-line="87">    <span class="n">Skating</span> <span class="o">=</span> <span class="s2">&quot;Skating&quot;</span></div>
+</span><span data-line="87">    <span class="n">Skating</span> <span class="o">=</span> <span class="s2">"Skating"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Skiing">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Skiing">[docs]</a>
-</span><span data-line="88">    <span class="n">Skiing</span> <span class="o">=</span> <span class="s2">&quot;Skiing&quot;</span></div>
+</span><span data-line="88">    <span class="n">Skiing</span> <span class="o">=</span> <span class="s2">"Skiing"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Soccer">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Soccer">[docs]</a>
-</span><span data-line="89">    <span class="n">Soccer</span> <span class="o">=</span> <span class="s2">&quot;Soccer&quot;</span></div>
+</span><span data-line="89">    <span class="n">Soccer</span> <span class="o">=</span> <span class="s2">"Soccer"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Spa">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Spa">[docs]</a>
-</span><span data-line="90">    <span class="n">Spa</span> <span class="o">=</span> <span class="s2">&quot;Spa&quot;</span></div>
+</span><span data-line="90">    <span class="n">Spa</span> <span class="o">=</span> <span class="s2">"Spa"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Stadium">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Stadium">[docs]</a>
-</span><span data-line="91">    <span class="n">Stadium</span> <span class="o">=</span> <span class="s2">&quot;Stadium&quot;</span></div>
+</span><span data-line="91">    <span class="n">Stadium</span> <span class="o">=</span> <span class="s2">"Stadium"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Store">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Store">[docs]</a>
-</span><span data-line="92">    <span class="n">Store</span> <span class="o">=</span> <span class="s2">&quot;Store&quot;</span></div>
+</span><span data-line="92">    <span class="n">Store</span> <span class="o">=</span> <span class="s2">"Store"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Surfing">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Surfing">[docs]</a>
-</span><span data-line="93">    <span class="n">Surfing</span> <span class="o">=</span> <span class="s2">&quot;Surfing&quot;</span></div>
+</span><span data-line="93">    <span class="n">Surfing</span> <span class="o">=</span> <span class="s2">"Surfing"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Swimming">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Swimming">[docs]</a>
-</span><span data-line="94">    <span class="n">Swimming</span> <span class="o">=</span> <span class="s2">&quot;Swimming&quot;</span></div>
+</span><span data-line="94">    <span class="n">Swimming</span> <span class="o">=</span> <span class="s2">"Swimming"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Tennis">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Tennis">[docs]</a>
-</span><span data-line="95">    <span class="n">Tennis</span> <span class="o">=</span> <span class="s2">&quot;Tennis&quot;</span></div>
+</span><span data-line="95">    <span class="n">Tennis</span> <span class="o">=</span> <span class="s2">"Tennis"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Theater">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Theater">[docs]</a>
-</span><span data-line="96">    <span class="n">Theater</span> <span class="o">=</span> <span class="s2">&quot;Theater&quot;</span></div>
+</span><span data-line="96">    <span class="n">Theater</span> <span class="o">=</span> <span class="s2">"Theater"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.University">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.University">[docs]</a>
-</span><span data-line="97">    <span class="n">University</span> <span class="o">=</span> <span class="s2">&quot;University&quot;</span></div>
+</span><span data-line="97">    <span class="n">University</span> <span class="o">=</span> <span class="s2">"University"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Volleyball">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Volleyball">[docs]</a>
-</span><span data-line="98">    <span class="n">Volleyball</span> <span class="o">=</span> <span class="s2">&quot;Volleyball&quot;</span></div>
+</span><span data-line="98">    <span class="n">Volleyball</span> <span class="o">=</span> <span class="s2">"Volleyball"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Winery">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Winery">[docs]</a>
-</span><span data-line="99">    <span class="n">Winery</span> <span class="o">=</span> <span class="s2">&quot;Winery&quot;</span></div>
+</span><span data-line="99">    <span class="n">Winery</span> <span class="o">=</span> <span class="s2">"Winery"</span></div>
 
 <div class="viewcode-block" id="PoiCategory.Zoo">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PoiCategory.Zoo">[docs]</a>
-</span><span data-line="100">    <span class="n">Zoo</span> <span class="o">=</span> <span class="s2">&quot;Zoo&quot;</span></div>
+</span><span data-line="100">    <span class="n">Zoo</span> <span class="o">=</span> <span class="s2">"Zoo"</span></div>
 </div>
 
 </span><span data-line="101">
@@ -480,23 +480,23 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="SearchResultType">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchResultType">[docs]</a>
 </span><span data-line="103"><span class="k">class</span><span class="w"> </span><span class="nc">SearchResultType</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-</span><span data-line="104"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Result type filter for /v1/search.&quot;&quot;&quot;</span>
+</span><span data-line="104"><span class="w">    </span><span class="sd">"""Result type filter for /v1/search."""</span>
 </span><span data-line="105">
 <div class="viewcode-block" id="SearchResultType.poi">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchResultType.poi">[docs]</a>
-</span><span data-line="106">    <span class="n">poi</span> <span class="o">=</span> <span class="s2">&quot;poi&quot;</span></div>
+</span><span data-line="106">    <span class="n">poi</span> <span class="o">=</span> <span class="s2">"poi"</span></div>
 
 <div class="viewcode-block" id="SearchResultType.address">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchResultType.address">[docs]</a>
-</span><span data-line="107">    <span class="n">address</span> <span class="o">=</span> <span class="s2">&quot;address&quot;</span></div>
+</span><span data-line="107">    <span class="n">address</span> <span class="o">=</span> <span class="s2">"address"</span></div>
 
 <div class="viewcode-block" id="SearchResultType.physicalFeature">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchResultType.physicalFeature">[docs]</a>
-</span><span data-line="108">    <span class="n">physicalFeature</span> <span class="o">=</span> <span class="s2">&quot;physicalFeature&quot;</span></div>
+</span><span data-line="108">    <span class="n">physicalFeature</span> <span class="o">=</span> <span class="s2">"physicalFeature"</span></div>
 
 <div class="viewcode-block" id="SearchResultType.pointOfInterest">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchResultType.pointOfInterest">[docs]</a>
-</span><span data-line="109">    <span class="n">pointOfInterest</span> <span class="o">=</span> <span class="s2">&quot;pointOfInterest&quot;</span></div>
+</span><span data-line="109">    <span class="n">pointOfInterest</span> <span class="o">=</span> <span class="s2">"pointOfInterest"</span></div>
 </div>
 
 </span><span data-line="110">
@@ -504,27 +504,27 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="SearchACResultType">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchACResultType">[docs]</a>
 </span><span data-line="112"><span class="k">class</span><span class="w"> </span><span class="nc">SearchACResultType</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-</span><span data-line="113"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Result type filter for /v1/searchAutocomplete.&quot;&quot;&quot;</span>
+</span><span data-line="113"><span class="w">    </span><span class="sd">"""Result type filter for /v1/searchAutocomplete."""</span>
 </span><span data-line="114">
 <div class="viewcode-block" id="SearchACResultType.poi">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchACResultType.poi">[docs]</a>
-</span><span data-line="115">    <span class="n">poi</span> <span class="o">=</span> <span class="s2">&quot;poi&quot;</span></div>
+</span><span data-line="115">    <span class="n">poi</span> <span class="o">=</span> <span class="s2">"poi"</span></div>
 
 <div class="viewcode-block" id="SearchACResultType.address">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchACResultType.address">[docs]</a>
-</span><span data-line="116">    <span class="n">address</span> <span class="o">=</span> <span class="s2">&quot;address&quot;</span></div>
+</span><span data-line="116">    <span class="n">address</span> <span class="o">=</span> <span class="s2">"address"</span></div>
 
 <div class="viewcode-block" id="SearchACResultType.physicalFeature">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchACResultType.physicalFeature">[docs]</a>
-</span><span data-line="117">    <span class="n">physicalFeature</span> <span class="o">=</span> <span class="s2">&quot;physicalFeature&quot;</span></div>
+</span><span data-line="117">    <span class="n">physicalFeature</span> <span class="o">=</span> <span class="s2">"physicalFeature"</span></div>
 
 <div class="viewcode-block" id="SearchACResultType.pointOfInterest">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchACResultType.pointOfInterest">[docs]</a>
-</span><span data-line="118">    <span class="n">pointOfInterest</span> <span class="o">=</span> <span class="s2">&quot;pointOfInterest&quot;</span></div>
+</span><span data-line="118">    <span class="n">pointOfInterest</span> <span class="o">=</span> <span class="s2">"pointOfInterest"</span></div>
 
 <div class="viewcode-block" id="SearchACResultType.query">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchACResultType.query">[docs]</a>
-</span><span data-line="119">    <span class="n">query</span> <span class="o">=</span> <span class="s2">&quot;query&quot;</span></div>
+</span><span data-line="119">    <span class="n">query</span> <span class="o">=</span> <span class="s2">"query"</span></div>
 </div>
 
 </span><span data-line="120">
@@ -532,18 +532,18 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="SearchRegionPriority">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchRegionPriority">[docs]</a>
 </span><span data-line="122"><span class="k">class</span><span class="w"> </span><span class="nc">SearchRegionPriority</span><span class="p">(</span><span class="n">StrEnum</span><span class="p">):</span>
-</span><span data-line="123"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Importance of searchRegion for /v1/search and /v1/searchAutocomplete.</span>
+</span><span data-line="123"><span class="w">    </span><span class="sd">"""Importance of searchRegion for /v1/search and /v1/searchAutocomplete.</span>
 </span><span data-line="124">
 </span><span data-line="125"><span class="sd">    Apple possible values: default, required.</span>
-</span><span data-line="126"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="126"><span class="sd">    """</span>
 </span><span data-line="127">
 <div class="viewcode-block" id="SearchRegionPriority.default">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchRegionPriority.default">[docs]</a>
-</span><span data-line="128">    <span class="n">default</span> <span class="o">=</span> <span class="s2">&quot;default&quot;</span></div>
+</span><span data-line="128">    <span class="n">default</span> <span class="o">=</span> <span class="s2">"default"</span></div>
 
 <div class="viewcode-block" id="SearchRegionPriority.required">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchRegionPriority.required">[docs]</a>
-</span><span data-line="129">    <span class="n">required</span> <span class="o">=</span> <span class="s2">&quot;required&quot;</span></div>
+</span><span data-line="129">    <span class="n">required</span> <span class="o">=</span> <span class="s2">"required"</span></div>
 </div>
 
 </span><span data-line="130">
@@ -551,11 +551,11 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="Location">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.Location">[docs]</a>
 </span><span data-line="132"><span class="k">class</span><span class="w"> </span><span class="nc">Location</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="133"><span class="w">    </span><span class="sd">&quot;&quot;&quot;A coordinate pair from Apple Maps API.</span>
+</span><span data-line="133"><span class="w">    </span><span class="sd">"""A coordinate pair from Apple Maps API.</span>
 </span><span data-line="134">
 </span><span data-line="135"><span class="sd">    latitude: north-south position (e.g. 37.334)</span>
 </span><span data-line="136"><span class="sd">    longitude: east-west position (e.g. -122.009)</span>
-</span><span data-line="137"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="137"><span class="sd">    """</span>
 </span><span data-line="138">
 <div class="viewcode-block" id="Location.latitude">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.Location.latitude">[docs]</a>
@@ -571,21 +571,21 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="StructuredAddress">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.StructuredAddress">[docs]</a>
 </span><span data-line="143"><span class="k">class</span><span class="w"> </span><span class="nc">StructuredAddress</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="144"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Detailed address components of a place.</span>
+</span><span data-line="144"><span class="w">    </span><span class="sd">"""Detailed address components of a place.</span>
 </span><span data-line="145">
 </span><span data-line="146"><span class="sd">    Apple uses different terminology than most geocoding APIs:</span>
 </span><span data-line="147"><span class="sd">    - locality = city</span>
 </span><span data-line="148"><span class="sd">    - administrativeArea = state/province name</span>
-</span><span data-line="149"><span class="sd">    - administrativeAreaCode = state/province short code (e.g. &quot;NY&quot;)</span>
+</span><span data-line="149"><span class="sd">    - administrativeAreaCode = state/province short code (e.g. "NY")</span>
 </span><span data-line="150"><span class="sd">    - subAdministrativeArea = county name</span>
 </span><span data-line="151"><span class="sd">    - postCode = postal/ZIP code</span>
-</span><span data-line="152"><span class="sd">    - fullThoroughfare = full street address (number + street, e.g. &quot;841 Broadway&quot;)</span>
-</span><span data-line="153"><span class="sd">    - thoroughfare = street name (e.g. &quot;Broadway&quot;)</span>
-</span><span data-line="154"><span class="sd">    - subThoroughfare = street/house number (e.g. &quot;841&quot;)</span>
+</span><span data-line="152"><span class="sd">    - fullThoroughfare = full street address (number + street, e.g. "841 Broadway")</span>
+</span><span data-line="153"><span class="sd">    - thoroughfare = street name (e.g. "Broadway")</span>
+</span><span data-line="154"><span class="sd">    - subThoroughfare = street/house number (e.g. "841")</span>
 </span><span data-line="155"><span class="sd">    - subLocality = neighborhood or area within the city</span>
 </span><span data-line="156"><span class="sd">    - areasOfInterest = common names for the surrounding area</span>
 </span><span data-line="157"><span class="sd">    - dependentLocalities = neighborhood names</span>
-</span><span data-line="158"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="158"><span class="sd">    """</span>
 </span><span data-line="159">
 <div class="viewcode-block" id="StructuredAddress.administrativeArea">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.StructuredAddress.administrativeArea">[docs]</a>
@@ -637,10 +637,10 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="MapRegion">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.MapRegion">[docs]</a>
 </span><span data-line="173"><span class="k">class</span><span class="w"> </span><span class="nc">MapRegion</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="174"><span class="w">    </span><span class="sd">&quot;&quot;&quot;A rectangular bounding box on a map.</span>
+</span><span data-line="174"><span class="w">    </span><span class="sd">"""A rectangular bounding box on a map.</span>
 </span><span data-line="175">
 </span><span data-line="176"><span class="sd">    Expressed as south-west and north-east corners.</span>
-</span><span data-line="177"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="177"><span class="sd">    """</span>
 </span><span data-line="178">
 <div class="viewcode-block" id="MapRegion.eastLongitude">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.MapRegion.eastLongitude">[docs]</a>
@@ -664,13 +664,13 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="Place">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.Place">[docs]</a>
 </span><span data-line="185"><span class="k">class</span><span class="w"> </span><span class="nc">Place</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="186"><span class="w">    </span><span class="sd">&quot;&quot;&quot;A place returned by geocode, reverseGeocode, or place lookup endpoints.</span>
+</span><span data-line="186"><span class="w">    </span><span class="sd">"""A place returned by geocode, reverseGeocode, or place lookup endpoints.</span>
 </span><span data-line="187">
 </span><span data-line="188"><span class="sd">    coordinate: lat/lng of the place</span>
-</span><span data-line="189"><span class="sd">    formattedAddressLines: human-readable address lines (e.g. [&quot;841 Broadway&quot;, &quot;New York, NY 10003&quot;])</span>
+</span><span data-line="189"><span class="sd">    formattedAddressLines: human-readable address lines (e.g. ["841 Broadway", "New York, NY 10003"])</span>
 </span><span data-line="190"><span class="sd">    structuredAddress: parsed address components</span>
 </span><span data-line="191"><span class="sd">    displayMapRegion: suggested map viewport for displaying this place</span>
-</span><span data-line="192"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="192"><span class="sd">    """</span>
 </span><span data-line="193">
 <div class="viewcode-block" id="Place.id">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.Place.id">[docs]</a>
@@ -714,11 +714,11 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="SearchPlace">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchPlace">[docs]</a>
 </span><span data-line="205"><span class="k">class</span><span class="w"> </span><span class="nc">SearchPlace</span><span class="p">(</span><span class="n">Place</span><span class="p">):</span>
-</span><span data-line="206"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Extended Place returned by /v1/search with POI category info.</span>
+</span><span data-line="206"><span class="w">    </span><span class="sd">"""Extended Place returned by /v1/search with POI category info.</span>
 </span><span data-line="207">
 </span><span data-line="208"><span class="sd">    poiCategory: point-of-interest category (e.g. Restaurant, MovieTheater).</span>
 </span><span data-line="209"><span class="sd">    Unknown values from Apple fail validation so we notice and add support.</span>
-</span><span data-line="210"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="210"><span class="sd">    """</span>
 </span><span data-line="211">
 <div class="viewcode-block" id="SearchPlace.poiCategory">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchPlace.poiCategory">[docs]</a>
@@ -730,10 +730,10 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="PlaceResults">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PlaceResults">[docs]</a>
 </span><span data-line="215"><span class="k">class</span><span class="w"> </span><span class="nc">PlaceResults</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="216"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Response from /v1/geocode and /v1/reverseGeocode.</span>
+</span><span data-line="216"><span class="w">    </span><span class="sd">"""Response from /v1/geocode and /v1/reverseGeocode.</span>
 </span><span data-line="217">
 </span><span data-line="218"><span class="sd">    results: list of Place objects matching the query</span>
-</span><span data-line="219"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="219"><span class="sd">    """</span>
 </span><span data-line="220">
 <div class="viewcode-block" id="PlaceResults.results">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PlaceResults.results">[docs]</a>
@@ -745,12 +745,12 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="PaginationInfo">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PaginationInfo">[docs]</a>
 </span><span data-line="224"><span class="k">class</span><span class="w"> </span><span class="nc">PaginationInfo</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="225"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Pagination metadata from /v1/search when enablePagination is true.</span>
+</span><span data-line="225"><span class="w">    </span><span class="sd">"""Pagination metadata from /v1/search when enablePagination is true.</span>
 </span><span data-line="226">
 </span><span data-line="227"><span class="sd">    nextPageToken / prevPageToken: opaque tokens for pageToken on the next request</span>
 </span><span data-line="228"><span class="sd">    totalPageCount: total pages available</span>
 </span><span data-line="229"><span class="sd">    totalResults: total matching results</span>
-</span><span data-line="230"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="230"><span class="sd">    """</span>
 </span><span data-line="231">
 <div class="viewcode-block" id="PaginationInfo.nextPageToken">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.PaginationInfo.nextPageToken">[docs]</a>
@@ -774,12 +774,12 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="SearchResponse">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchResponse">[docs]</a>
 </span><span data-line="238"><span class="k">class</span><span class="w"> </span><span class="nc">SearchResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="239"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Response from /v1/search.</span>
+</span><span data-line="239"><span class="w">    </span><span class="sd">"""Response from /v1/search.</span>
 </span><span data-line="240">
 </span><span data-line="241"><span class="sd">    results: list of SearchPlace objects with optional POI category</span>
 </span><span data-line="242"><span class="sd">    displayMapRegion: suggested map viewport encompassing all results</span>
 </span><span data-line="243"><span class="sd">    paginationInfo: present when the request set enablePagination</span>
-</span><span data-line="244"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="244"><span class="sd">    """</span>
 </span><span data-line="245">
 <div class="viewcode-block" id="SearchResponse.results">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchResponse.results">[docs]</a>
@@ -799,13 +799,13 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="AutocompleteResult">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AutocompleteResult">[docs]</a>
 </span><span data-line="251"><span class="k">class</span><span class="w"> </span><span class="nc">AutocompleteResult</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="252"><span class="w">    </span><span class="sd">&quot;&quot;&quot;A single autocomplete suggestion from /v1/searchAutocomplete.</span>
+</span><span data-line="252"><span class="w">    </span><span class="sd">"""A single autocomplete suggestion from /v1/searchAutocomplete.</span>
 </span><span data-line="253">
 </span><span data-line="254"><span class="sd">    completionUrl: relative URL to /v1/search to fetch full details for this suggestion</span>
 </span><span data-line="255"><span class="sd">    displayLines: raw text lines Apple returns — use completionTitle / completionSubtitle instead</span>
 </span><span data-line="256"><span class="sd">    location: approximate coordinate of the suggestion</span>
 </span><span data-line="257"><span class="sd">    structuredAddress: parsed address components if available</span>
-</span><span data-line="258"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="258"><span class="sd">    """</span>
 </span><span data-line="259">
 <div class="viewcode-block" id="AutocompleteResult.completionUrl">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AutocompleteResult.completionUrl">[docs]</a>
@@ -828,103 +828,107 @@ data-aria-dark="Switch to auto color mode">
 <div class="viewcode-block" id="AutocompleteResult.completionTitle">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AutocompleteResult.completionTitle">[docs]</a>
 </span><span data-line="266">    <span class="k">def</span><span class="w"> </span><span class="nf">completionTitle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="267"><span class="w">        </span><span class="sd">&quot;&quot;&quot;Primary display text (e.g. place name or street address).&quot;&quot;&quot;</span>
-</span><span data-line="268">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span> <span class="k">else</span> <span class="kc">None</span></div>
+</span><span data-line="267"><span class="w">        </span><span class="sd">"""Primary display text (e.g. place name or street address)."""</span>
+</span><span data-line="268">        <span class="k">return</span> <span class="p">(</span>
+</span><span data-line="269">            <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span data-line="270">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span>
+</span><span data-line="271">            <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="272">        <span class="p">)</span></div>
 
-</span><span data-line="269">
-</span><span data-line="270">    <span class="nd">@property</span>
+</span><span data-line="273">
+</span><span data-line="274">    <span class="nd">@property</span>
 <div class="viewcode-block" id="AutocompleteResult.completionSubtitle">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.AutocompleteResult.completionSubtitle">[docs]</a>
-</span><span data-line="271">    <span class="k">def</span><span class="w"> </span><span class="nf">completionSubtitle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="272"><span class="w">        </span><span class="sd">&quot;&quot;&quot;Secondary display text (e.g. city, state).&quot;&quot;&quot;</span>
-</span><span data-line="273">        <span class="k">return</span> <span class="p">(</span>
-</span><span data-line="274">            <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
-</span><span data-line="275">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
-</span><span data-line="276">            <span class="k">else</span> <span class="kc">None</span>
-</span><span data-line="277">        <span class="p">)</span></div>
+</span><span data-line="275">    <span class="k">def</span><span class="w"> </span><span class="nf">completionSubtitle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="276"><span class="w">        </span><span class="sd">"""Secondary display text (e.g. city, state)."""</span>
+</span><span data-line="277">        <span class="k">return</span> <span class="p">(</span>
+</span><span data-line="278">            <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+</span><span data-line="279">            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">displayLines</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
+</span><span data-line="280">            <span class="k">else</span> <span class="kc">None</span>
+</span><span data-line="281">        <span class="p">)</span></div>
 </div>
 
-</span><span data-line="278">
-</span><span data-line="279">
+</span><span data-line="282">
+</span><span data-line="283">
 <div class="viewcode-block" id="SearchAutocompleteResponse">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchAutocompleteResponse">[docs]</a>
-</span><span data-line="280"><span class="k">class</span><span class="w"> </span><span class="nc">SearchAutocompleteResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="281"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Response from /v1/searchAutocomplete.</span>
-</span><span data-line="282">
-</span><span data-line="283"><span class="sd">    results: list of autocomplete suggestions</span>
-</span><span data-line="284"><span class="sd">    &quot;&quot;&quot;</span>
-</span><span data-line="285">
+</span><span data-line="284"><span class="k">class</span><span class="w"> </span><span class="nc">SearchAutocompleteResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span data-line="285"><span class="w">    </span><span class="sd">"""Response from /v1/searchAutocomplete.</span>
+</span><span data-line="286">
+</span><span data-line="287"><span class="sd">    results: list of autocomplete suggestions</span>
+</span><span data-line="288"><span class="sd">    """</span>
+</span><span data-line="289">
 <div class="viewcode-block" id="SearchAutocompleteResponse.results">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.SearchAutocompleteResponse.results">[docs]</a>
-</span><span data-line="286">    <span class="n">results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">AutocompleteResult</span><span class="p">]</span></div>
+</span><span data-line="290">    <span class="n">results</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">AutocompleteResult</span><span class="p">]</span></div>
 </div>
 
-</span><span data-line="287">
-</span><span data-line="288">
+</span><span data-line="291">
+</span><span data-line="292">
 <div class="viewcode-block" id="TokenResponse">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.TokenResponse">[docs]</a>
-</span><span data-line="289"><span class="k">class</span><span class="w"> </span><span class="nc">TokenResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="290"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Response from /v1/token.</span>
-</span><span data-line="291">
-</span><span data-line="292"><span class="sd">    accessToken: short-lived Bearer token for API requests</span>
-</span><span data-line="293"><span class="sd">    expiresInSeconds: token lifetime (typically 1800 = 30 minutes)</span>
-</span><span data-line="294"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="293"><span class="k">class</span><span class="w"> </span><span class="nc">TokenResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span data-line="294"><span class="w">    </span><span class="sd">"""Response from /v1/token.</span>
 </span><span data-line="295">
+</span><span data-line="296"><span class="sd">    accessToken: short-lived Bearer token for API requests</span>
+</span><span data-line="297"><span class="sd">    expiresInSeconds: token lifetime (typically 1800 = 30 minutes)</span>
+</span><span data-line="298"><span class="sd">    """</span>
+</span><span data-line="299">
 <div class="viewcode-block" id="TokenResponse.accessToken">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.TokenResponse.accessToken">[docs]</a>
-</span><span data-line="296">    <span class="n">accessToken</span><span class="p">:</span> <span class="nb">str</span></div>
+</span><span data-line="300">    <span class="n">accessToken</span><span class="p">:</span> <span class="nb">str</span></div>
 
 <div class="viewcode-block" id="TokenResponse.expiresInSeconds">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.TokenResponse.expiresInSeconds">[docs]</a>
-</span><span data-line="297">    <span class="n">expiresInSeconds</span><span class="p">:</span> <span class="nb">int</span></div>
+</span><span data-line="301">    <span class="n">expiresInSeconds</span><span class="p">:</span> <span class="nb">int</span></div>
 </div>
 
-</span><span data-line="298">
-</span><span data-line="299">
+</span><span data-line="302">
+</span><span data-line="303">
 <div class="viewcode-block" id="GeocodeResult">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult">[docs]</a>
-</span><span data-line="300"><span class="k">class</span><span class="w"> </span><span class="nc">GeocodeResult</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
-</span><span data-line="301"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Provider-agnostic geocode result.</span>
-</span><span data-line="302">
-</span><span data-line="303"><span class="sd">    Identical to radar-mapping-api&#39;s GeocodeResult for drop-in replacement.</span>
-</span><span data-line="304"><span class="sd">    This abstraction allows swapping Apple Maps for Radar without changing consuming code.</span>
-</span><span data-line="305"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="304"><span class="k">class</span><span class="w"> </span><span class="nc">GeocodeResult</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+</span><span data-line="305"><span class="w">    </span><span class="sd">"""Provider-agnostic geocode result.</span>
 </span><span data-line="306">
+</span><span data-line="307"><span class="sd">    Identical to radar-mapping-api's GeocodeResult for drop-in replacement.</span>
+</span><span data-line="308"><span class="sd">    This abstraction allows swapping Apple Maps for Radar without changing consuming code.</span>
+</span><span data-line="309"><span class="sd">    """</span>
+</span><span data-line="310">
 <div class="viewcode-block" id="GeocodeResult.lat">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.lat">[docs]</a>
-</span><span data-line="307">    <span class="n">lat</span><span class="p">:</span> <span class="nb">float</span></div>
+</span><span data-line="311">    <span class="n">lat</span><span class="p">:</span> <span class="nb">float</span></div>
 
 <div class="viewcode-block" id="GeocodeResult.lon">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.lon">[docs]</a>
-</span><span data-line="308">    <span class="n">lon</span><span class="p">:</span> <span class="nb">float</span></div>
+</span><span data-line="312">    <span class="n">lon</span><span class="p">:</span> <span class="nb">float</span></div>
 
 <div class="viewcode-block" id="GeocodeResult.address1">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.address1">[docs]</a>
-</span><span data-line="309">    <span class="n">address1</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+</span><span data-line="313">    <span class="n">address1</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="GeocodeResult.address2">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.address2">[docs]</a>
-</span><span data-line="310">    <span class="n">address2</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+</span><span data-line="314">    <span class="n">address2</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="GeocodeResult.postal_code">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.postal_code">[docs]</a>
-</span><span data-line="311">    <span class="n">postal_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
+</span><span data-line="315">    <span class="n">postal_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="GeocodeResult.city">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.city">[docs]</a>
-</span><span data-line="312">    <span class="n">city</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
+</span><span data-line="316">    <span class="n">city</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="GeocodeResult.state_code">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.state_code">[docs]</a>
-</span><span data-line="313">    <span class="n">state_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
+</span><span data-line="317">    <span class="n">state_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="GeocodeResult.country_code">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.country_code">[docs]</a>
-</span><span data-line="314">    <span class="n">country_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
+</span><span data-line="318">    <span class="n">country_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
 
 <div class="viewcode-block" id="GeocodeResult.formatted_address">
 <a class="viewcode-back" href="../../autoapi/apple_maps_api/models/index.html#apple_maps_api.models.GeocodeResult.formatted_address">[docs]</a>
-</span><span data-line="315">    <span class="n">formatted_address</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
+</span><span data-line="319">    <span class="n">formatted_address</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span></div>
 </div>
 
 </span></pre></div>

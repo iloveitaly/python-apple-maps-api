@@ -22,7 +22,7 @@ Optional:
 |---------------------|-----------------------------------------------------------------------------------------|
 | `APPLE_MAPS_ORIGIN` | Domain restriction baked into JWTs minted by this client (e.g. `http://localhost:5173`) |
 
-See [`.env-example`](../.env-example) and the README.
+See [`.env-example`](_downloads/c21ad62ecd8b9b5ea1e7fe61d9d75ccc/.env-example) and the README.
 
 ## Credential Types (Quick Reference)
 

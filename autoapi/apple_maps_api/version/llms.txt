@@ -2,7 +2,6 @@
 
 > apple-maps-api: A modern Python client for the Apple Maps Server API with automatic JWT management, Pydantic models, and type-safe geocoding/search helpers.
 
-
 2026, Michael Bianco
 
 ## Pages in this subsection
