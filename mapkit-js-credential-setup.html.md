@@ -125,7 +125,7 @@ For local frontend work only, a longer TTL is available (do not ship long-lived 
 token = client.create_mapkit_token(ttl_seconds=30 * 24 * 60 * 60)
 ```
 
-Runnable MapKit JS + autocomplete example: [`examples/full-stack/`]().
+Runnable MapKit JS + autocomplete example: [`examples/full-stack/`](../examples/full-stack/).
 
 ## Troubleshooting Checklist
 
@@ -139,7 +139,7 @@ Runnable MapKit JS + autocomplete example: [`examples/full-stack/`]().
 
 ## Official References
 
-- [Creating a Maps identifier and a private key](https://developer.apple.com/documentation/applemapsserverapi/creating-a-maps-identifier-and-a-private-key) (mirrored under [`docs/apple_maps_documentation/`]())
+- [Creating a Maps identifier and a private key](https://developer.apple.com/documentation/applemapsserverapi/creating-a-maps-identifier-and-a-private-key) (mirrored under [`docs/apple_maps_documentation/`](./apple_maps_documentation/))
 - [Creating and using tokens with Maps Server API](https://developer.apple.com/documentation/applemapsserverapi/creating-and-using-tokens-with-maps-server-api)
 - [MapKit JS](https://developer.apple.com/maps/mapkitjs/)
 - Tutorial used during initial setup (partially outdated on token generation UI): [Using MapKit JS to Embed Apple Maps in Websites](https://www.createwithswift.com/using-mapkit-js-to-embed-apple-maps-in-websites/)

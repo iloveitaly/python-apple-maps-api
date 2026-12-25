@@ -191,7 +191,7 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 <section id="full-stack-example">
 <h2>Full-stack Example<a class="headerlink" href="#full-stack-example" title="Link to this heading">#</a></h2>
-<p>See <a class="reference internal" href="#examples/full-stack/"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/full-stack/</span></code></span></a> for a runnable FastAPI + React/MapKit JS app that demonstrates:</p>
+<p>See <a class="reference external" href="examples/full-stack/"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/full-stack/</span></code></span></a> for a runnable FastAPI + React/MapKit JS app that demonstrates:</p>
 <ul class="simple">
 <li><p>Minting MapKit JS tokens server-side (<code class="docutils literal notranslate"><span class="pre">create_mapkit_token</span></code>) and rendering an interactive map</p></li>
 <li><p>Address autocomplete via this client, proxied through a small FastAPI API</p></li>
@@ -207,7 +207,7 @@ data-aria-dark="Switch to auto color mode">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
 <section id="basic-setup">
 <h3>Basic Setup<a class="headerlink" href="#basic-setup" title="Link to this heading">#</a></h3>
-<p>You’ll need your Team ID, Key ID, and the private key from your Apple Developer account. Step-by-step portal setup (Maps ID, MapKit JS key, domains/localhost): <a class="reference internal" href="#docs/mapkit-js-credential-setup.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">docs/mapkit-js-credential-setup.md</span></code></span></a>.</p>
+<p>You’ll need your Team ID, Key ID, and the private key from your Apple Developer account. Step-by-step portal setup (Maps ID, MapKit JS key, domains/localhost): <a class="reference external" href="docs/mapkit-js-credential-setup.md"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">docs/mapkit-js-credential-setup.md</span></code></span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">apple_maps_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppleMapsClient</span>
 </span><span data-line="2">
 </span><span data-line="3"><span class="n">client</span> <span class="o">=</span> <span class="n">AppleMapsClient</span><span class="p">(</span>
@@ -250,7 +250,7 @@ data-aria-dark="Switch to auto color mode">
 </div>
 <p>Paste the printed JWT into MapKit JS / <a class="reference external" href="https://github.com/Nicolapps/mapkit-react">mapkit-react</a> during development so you do not need a backend token endpoint.</p>
 <p>Optional domain lock: set <code class="docutils literal notranslate"><span class="pre">origin</span></code> on the client (or <code class="docutils literal notranslate"><span class="pre">APPLE_MAPS_ORIGIN</span></code>) so the token only works from that origin (e.g. <code class="docutils literal notranslate"><span class="pre">http://localhost:5173</span></code>). Omit <code class="docutils literal notranslate"><span class="pre">origin</span></code> for unrestricted local play.</p>
-<p>Do not ship long-lived tokens in production frontend builds — mint short-lived tokens from your server instead (see <a class="reference internal" href="#examples/full-stack/"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/full-stack/</span></code></span></a>).</p>
+<p>Do not ship long-lived tokens in production frontend builds — mint short-lived tokens from your server instead (see <a class="reference external" href="examples/full-stack/"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">examples/full-stack/</span></code></span></a>).</p>
 </section>
 <section id="geocoding">
 <h3>Geocoding<a class="headerlink" href="#geocoding" title="Link to this heading">#</a></h3>
@@ -484,7 +484,7 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </section>
 <section id="mit-license">
-<h2><a class="reference internal" href="#LICENSE.md"><span class="xref myst">MIT License</span></a><a class="headerlink" href="#mit-license" title="Link to this heading">#</a></h2>
+<h2><a class="reference external" href="LICENSE.md"><span class="xref myst">MIT License</span></a><a class="headerlink" href="#mit-license" title="Link to this heading">#</a></h2>
 <hr class="docutils" />
 <p><em>This project was created from <a class="reference external" href="https://github.com/iloveitaly/python-package-template">iloveitaly/python-package-template</a></em></p>
 <div class="toctree-wrapper compound">

@@ -18,7 +18,7 @@ The goal of this library is to provide similar functionality to the radar python
 
 ## Full-stack Example
 
-See [`examples/full-stack/`]() for a runnable FastAPI + React/MapKit JS app that demonstrates:
+See [`examples/full-stack/`](examples/full-stack/) for a runnable FastAPI + React/MapKit JS app that demonstrates:
 
 - Minting MapKit JS tokens server-side (`create_mapkit_token`) and rendering an interactive map
 - Address autocomplete via this client, proxied through a small FastAPI API
@@ -33,7 +33,7 @@ uv add apple-maps-api
 
 ### Basic Setup
 
-You’ll need your Team ID, Key ID, and the private key from your Apple Developer account. Step-by-step portal setup (Maps ID, MapKit JS key, domains/localhost): [`docs/mapkit-js-credential-setup.md`]().
+You’ll need your Team ID, Key ID, and the private key from your Apple Developer account. Step-by-step portal setup (Maps ID, MapKit JS key, domains/localhost): [`docs/mapkit-js-credential-setup.md`](docs/mapkit-js-credential-setup.md).
 
 ```python
 from apple_maps_api import AppleMapsClient
@@ -85,7 +85,7 @@ Paste the printed JWT into MapKit JS / [mapkit-react](https://github.com/Nicolap
 
 Optional domain lock: set `origin` on the client (or `APPLE_MAPS_ORIGIN`) so the token only works from that origin (e.g. `http://localhost:5173`). Omit `origin` for unrestricted local play.
 
-Do not ship long-lived tokens in production frontend builds — mint short-lived tokens from your server instead (see [`examples/full-stack/`]()).
+Do not ship long-lived tokens in production frontend builds — mint short-lived tokens from your server instead (see [`examples/full-stack/`](examples/full-stack/)).
 
 ### Geocoding
 
@@ -325,7 +325,7 @@ place = client.reverse_geocode(lat=34.1025226, lng=-118.4167959).results[0]
 - [fastapi-ipware](https://github.com/iloveitaly/fastapi-ipware) — client IP extraction for FastAPI (useful for lat/lng hinting via GeoIP)
 - [mapkit-react](https://github.com/Nicolapps/mapkit-react) — React bindings for MapKit JS (used in the full-stack example)
 
-## [MIT License]()
+## [MIT License](LICENSE.md)
 
 ---
 
